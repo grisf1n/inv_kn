@@ -33,6 +33,43 @@ class M_hasil_pemeriksaan_tp extends CI_Model
         return $this->db->query($sql);
     }
 
+    public function update($data)
+    {
+        $id_user = $this->id_user();
+        $sql = "
+        UPDATE `tb_hasil_ujitp`
+        SET 
+        `tgl_uji` = '$data[tgl_uji]',
+        `no_analis` = '$data[no_analis]',
+        `pemerian1` = '$data[pemerian1]',
+        `pemerian2` = '$data[pemerian2]',
+        `pemerian3` = '$data[pemerian3]',
+        `pemerian4` = '$data[pemerian4]',
+        `b_bruto1` = '$data[b_bruto1]',
+        `b_bruto2` = '$data[b_bruto2]',
+        `b_bruto3` = '$data[b_bruto3]',
+        `b_bruto4` = '$data[b_bruto4]',
+        `kekentalan1` = '$data[kekentalan1]',
+        `kekentalan2` = '$data[kekentalan2]',
+        `kekentalan3` = '$data[kekentalan3]',
+        `kekentalan4` = '$data[kekentalan4]',
+        `waktu_p1` = '$data[waktu_p1]',
+        `waktu_p2` = '$data[waktu_p2]',
+        `waktu_p3` = '$data[waktu_p3]',
+        `waktu_p4` = '$data[waktu_p4]',
+        `kondisi_sp1` = '$data[kondisi_sp1]',
+        `kondisi_sp2` = '$data[kondisi_sp2]',
+        `kondisi_sp3` = '$data[kondisi_sp3]',
+        `kondisi_sp4` = '$data[kondisi_sp4]',
+        `kondisi_py1` = '$data[kondisi_py1]',
+        `kondisi_py2` = '$data[kondisi_py2]',
+        `kondisi_py3` = '$data[kondisi_py3]',
+        `kondisi_py4` = '$data[kondisi_py4]'
+         WHERE `id_ujitp` = '$data[id_ujitp]'
+        ";
+        return $this->db->query($sql);
+    }
+
     public function approval_rilis($data)
     {
         $id_user = $this->id_user();

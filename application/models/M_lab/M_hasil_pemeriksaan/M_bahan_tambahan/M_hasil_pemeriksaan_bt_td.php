@@ -33,6 +33,33 @@ class M_hasil_pemeriksaan_bt_td extends CI_Model
         return $this->db->query($sql);
     }
 
+    public function update($data)
+    {
+        $id_user = $this->id_user();
+        $sql = "
+        UPDATE `tb_hasil_ujibt_titaniumdioxide`
+        SET 
+        `id_pb` = '$data[id_pb]',
+        `id_barang` = '$data[id_barang]',
+        `id_supplier` = '$data[id_supplier]',
+        `tgl_uji` = '$data[tgl_uji]',
+        `no_analis` = '$data[no_analis]',
+        `penguji` = '$data[penguji]',
+        `pemerian` = '$data[pemerian]',
+        `kel_h2so4p` = '$data[kel_h2so4p]',
+        `kel_hcip` = '$data[kel_hcip]',
+        `kel_air` = '$data[kel_air]',
+        `identifikasi` = '$data[identifikasi]',
+        `tio2_h2so4` = '$data[tio2_h2so4]',
+        `s_pengeringan` = '$data[s_pengeringan]',
+        `s_pemijaran` = '$data[s_pemijaran]',
+        `kes_pewarna` = '$data[kes_pewarna]',
+        `kondisi_py` = '$data[kondisi_py]'
+         WHERE `id_ujibt` = '$data[id_ujibt]'
+        ";
+        return $this->db->query($sql);
+    }
+
     public function approval_rilis($data)
     {
         $id_user = $this->id_user();

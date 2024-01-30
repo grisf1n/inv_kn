@@ -40,7 +40,7 @@ class pemeriksaan_bahan extends CI_Controller
         $data['id_barang'] = $this->input->post('id_barang', TRUE);
         $data['id_supplier'] = $this->input->post('id_supplier', TRUE);
         $data['nama_operator'] = $this->input->post('nama_operator', TRUE);
-        $data['dok_pendukung'] = implode(",", $this->input->post('dok_pendukung', TRUE));
+        $data['dok_pendukung'] = $this->input->post('dok_pendukung', TRUE);
         $data['jenis_kemasan'] = $this->input->post('jenis_kemasan', TRUE);
         $data['jml_kemasan'] = $this->input->post('jml_kemasan', TRUE);
         $data['tutup'] = $this->input->post('tutup', TRUE);
@@ -56,15 +56,45 @@ class pemeriksaan_bahan extends CI_Controller
             header('location:' . base_url('gudang_bahanbaku/barang_masuk') . '?alert=danger&msg=Maaf anda gagal meng-update barang masuk');
         }
     }
-    public function delete($id_barang_masuk)
+    public function delete($id_pb)
     {
-        $data['id_barang_masuk'] = $id_barang_masuk;
+        $data['id_pb'] = $id_pb;
         $respon = $this->M_pemeriksaan_bahan->delete($data);
 
+        $this->M_pemeriksaan_bahan->update_status_pb($data['id_pb'], "Karantina");
+        $respon = $this->M_pemeriksaan_bahan->delete($data);
+
+        $this->M_pemeriksaan_bahan->update_status_pb($data['id_pb'], "Karantina");
+        $respon = $this->M_pemeriksaan_bahan->delete_pw($data);
+
+        $this->M_pemeriksaan_bahan->update_status_pb($data['id_pb'], "Karantina");
+        $respon = $this->M_pemeriksaan_bahan->delete_pel($data);
+
+        $this->M_pemeriksaan_bahan->update_status_pb($data['id_pb'], "Karantina");
+        $respon = $this->M_pemeriksaan_bahan->delete_tp($data);
+
+        $this->M_pemeriksaan_bahan->update_status_pb($data['id_pb'], "Karantina");
+        $respon = $this->M_pemeriksaan_bahan->delete_cls($data);
+
+        $this->M_pemeriksaan_bahan->update_status_pb($data['id_pb'], "Karantina");
+        $respon = $this->M_pemeriksaan_bahan->delete_ln($data);
+
+        $this->M_pemeriksaan_bahan->update_status_pb($data['id_pb'], "Karantina");
+        $respon = $this->M_pemeriksaan_bahan->delete_mp($data);
+        
+        $this->M_pemeriksaan_bahan->update_status_pb($data['id_pb'], "Karantina");
+        $respon = $this->M_pemeriksaan_bahan->delete_mb($data);
+
+        $this->M_pemeriksaan_bahan->update_status_pb($data['id_pb'], "Karantina");
+        $respon = $this->M_pemeriksaan_bahan->delete_sls($data);
+
+        $this->M_pemeriksaan_bahan->update_status_pb($data['id_pb'], "Karantina");
+        $respon = $this->M_pemeriksaan_bahan->delete_td($data);
+
         if ($respon) {
-            header('location:' . base_url('gudang_bahanbaku/barang_masuk') . '?alert=success&msg=Selamat anda berhasil menghapus barang masuk');
+            header('location:' . base_url('lab/pemeriksaan_bahan') . '?alert=success&msg=Selamat anda berhasil menghapus barang dari pengujian');
         } else {
-            header('location:' . base_url('gudang_bahanbaku/barang_masuk') . '?alert=danger&msg=Maaf anda gagal menghapus barang masuk');
+            header('location:' . base_url('lab/pemeriksaan_bahan') . '?alert=danger&msg=Maaf anda gagal menghapus menghapus barang dari pengujian');
         }
     }
     public function cek_surat_jalan()

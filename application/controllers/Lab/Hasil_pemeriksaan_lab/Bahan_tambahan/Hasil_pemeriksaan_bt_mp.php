@@ -106,6 +106,38 @@ class hasil_pemeriksaan_bt_mp extends CI_Controller
         }
     }
 
+    public function update()
+    {
+        $data['id_ujibt'] = $this->input->post('id_ujibt', TRUE);
+        $data['id_pb'] = $this->input->post('id_pb', TRUE);
+        $data['id_barang'] = $this->input->post('id_barang', TRUE);
+        $data['id_supplier'] = $this->input->post('id_supplier', TRUE);
+        $data['tgl_uji'] = $this->convertDate($this->input->post('tgl_uji', TRUE));
+        $data['no_analis'] = $this->input->post('no_analis', TRUE);
+        $data['no_surat_jalan'] = $this->input->post('no_surat_jalan', TRUE);
+        $data['no_batch'] = $this->input->post('no_batch', TRUE);
+        $data['nama_barang'] = $this->input->post('nama_barang', TRUE);
+        $data['nama_supplier'] = $this->input->post('nama_supplier', TRUE);
+        $data['nama_operator'] = $this->input->post('nama_operator', TRUE);
+        $data['pemerian'] = $this->input->post('pemerian', TRUE);
+        $data['kelarutan'] = $this->input->post('kelarutan', TRUE);
+        $data['identifikasi'] = $this->input->post('identifikasi', TRUE);
+        $data['jarak_lebur'] = $this->input->post('jarak_lebur', TRUE);
+        $data['keasaman'] = $this->input->post('keasaman', TRUE);
+        $data['s_pengeringan'] = $this->input->post('s_pengeringan', TRUE);
+        $data['s_pemijaran'] = $this->input->post('s_pemijaran', TRUE);
+        $data['p_kadar'] = $this->input->post('p_kadar', TRUE);
+        $data['kondisi_py'] = $this->input->post('kondisi_py', TRUE);
+
+        $respon = $this->M_hasil_pemeriksaan_bt_mp->update($data);
+
+        if ($respon) {
+            header('location:' . base_url('lab/Hasil_pemeriksaan_lab/Bahan_tambahan/Hasil_pemeriksaan_bt_mp') . '?alert=success&msg=Selamat anda berhasil mengudate Bahan Tambahan (Methyl Paraben)');
+        } else {
+            header('location:' . base_url('lab/Hasil_pemeriksaan_lab/Bahan_tambahan/Hasil_pemeriksaan_bt_mp') . '?alert=error&msg=Maaf anda gagal mengupdate Bahan Tambahan (Methyl Paraben)');
+        }
+    }
+
     public function ditolak()
     {
         $data['id_ujibt'] = $this->input->post('id_ujibt', TRUE);

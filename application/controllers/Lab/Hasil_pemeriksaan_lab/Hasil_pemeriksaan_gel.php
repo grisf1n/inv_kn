@@ -87,6 +87,7 @@ class hasil_pemeriksaan_gel extends CI_Controller
         }
     }
 
+
     public function add()
     {
         $data['id_ujigel'] = $this->input->post('id_ujigel', TRUE);
@@ -121,6 +122,57 @@ class hasil_pemeriksaan_gel extends CI_Controller
             header('location:' . base_url('lab/Hasil_pemeriksaan_lab/Hasil_pemeriksaan_gel') . '?alert=success&msg=Selamat anda berhasil menambah Barang Masuk Bahan Gelatin (Bahan Baku)');
         } else {
             header('location:' . base_url('lab/Hasil_pemeriksaan_lab/Hasil_pemeriksaan_gel') . '?alert=error&msg=Maaf anda gagal menambah Barang Masuk Bahan Gelatin (Bahan Baku)');
+        }
+    }
+
+    public function update()
+    {
+        $data['id_ujigel'] = $this->input->post('id_ujigel', TRUE);
+        $data['id_pb'] = $this->input->post('id_pb', TRUE);
+        $data['id_barang'] = $this->input->post('id_barang', TRUE);
+        $data['id_supplier'] = $this->input->post('id_supplier', TRUE);
+        $data['tgl_uji'] = $this->convertDate($this->input->post('tgl_uji', TRUE));
+        $data['no_analis'] = $this->input->post('no_analis', TRUE);
+        $data['no_surat_jalan'] = $this->input->post('no_surat_jalan', TRUE);
+        $data['no_batch'] = $this->input->post('no_batch', TRUE);
+        $data['nama_operator'] = $this->input->post('nama_operator', TRUE);
+        $data['pemerian'] = $this->input->post('pemerian', TRUE);
+        $data['kelarutan'] = $this->input->post('kelarutan', TRUE);
+        $data['identifikasi'] = $this->input->post('identifikasi', TRUE);
+        $data['bauzat_tl_air'] = $this->input->post('bauzat_tl_air', TRUE);
+        $data['trans_larutan'] = $this->input->post('trans_larutan', TRUE);
+        $data['s_pengeringan'] = $this->input->post('s_pengeringan', TRUE);
+        $data['bloom_st'] = $this->input->post('bloom_st', TRUE);
+        $data['viscost'] = $this->input->post('viscost', TRUE);
+        $data['viscost_bd'] = $this->input->post('viscost_bd', TRUE);
+        $data['ph'] = $this->input->post('ph', TRUE);
+        $data['t_isl'] = $this->input->post('t_isl', TRUE);
+        $data['sett_point'] = $this->input->post('sett_point', TRUE);
+        $data['keasaman'] = $this->input->post('keasaman', TRUE);
+        $data['sulfur_do'] = $this->input->post('sulfur_do', TRUE);
+        $data['sisa_pmj'] = $this->input->post('sisa_pmj', TRUE);
+        $data['uk_part_mesh4'] = $this->input->post('uk_part_mesh4', TRUE);
+        $data['uk_part_mesh40'] = $this->input->post('uk_part_mesh40', TRUE);
+        $data['kndtv'] = $this->input->post('kndtv', TRUE);
+        $data['arsen'] = $this->input->post('arsen', TRUE);
+        $data['timbal'] = $this->input->post('timbal', TRUE);
+        $data['peroksida'] = $this->input->post('peroksida', TRUE);
+        $data['besi'] = $this->input->post('besi', TRUE);
+        $data['cromium'] = $this->input->post('cromium', TRUE);
+        $data['zinc'] = $this->input->post('zinc', TRUE);
+        $data['cm_dna_babi'] = $this->input->post('cm_dna_babi', TRUE);
+        $data['m_tb'] = $this->input->post('m_tb', TRUE);
+        $data['m_akk'] = $this->input->post('m_akk', TRUE);
+        $data['m_ec'] = $this->input->post('m_ec', TRUE);
+        $data['m_salmon'] = $this->input->post('m_salmon', TRUE);
+        $data['wd_py'] = $this->input->post('wd_py', TRUE);
+
+        $respon = $this->M_hasil_pemeriksaan_gel->update($data);
+
+        if ($respon) {
+            header('location:' . base_url('lab/Hasil_pemeriksaan_lab/Hasil_pemeriksaan_gel') . '?alert=success&msg=Selamat anda berhasil mengupdate Bahan Gelatin (Bahan Baku)');
+        } else {
+            header('location:' . base_url('lab/Hasil_pemeriksaan_lab/Hasil_pemeriksaan_gel') . '?alert=error&msg=Maaf anda gagal mengupdate Bahan Gelatin (Bahan Baku)');
         }
     }
 

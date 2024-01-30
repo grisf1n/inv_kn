@@ -83,7 +83,7 @@ class M_barang_keluar extends CI_Model
     public function jml_barang_keluar($no_batch)
     {
         $sql = "
-            SELECT sum(qty) tot_permintaan_barang FROM `tb_permintaan_barang` WHERE id_barang='$no_batch' AND is_deleted = 0";
+            SELECT sum(qty) tot_barang_keluar FROM `tb_barang_keluar` WHERE id_barang='$no_batch' AND is_deleted = 0";
         return $this->db->query($sql);
     }
 

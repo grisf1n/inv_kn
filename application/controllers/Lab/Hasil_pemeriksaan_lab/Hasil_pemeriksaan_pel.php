@@ -99,6 +99,30 @@ class hasil_pemeriksaan_pel extends CI_Controller
             header('location:' . base_url('lab/Hasil_pemeriksaan_lab/Hasil_pemeriksaan_pel') . '?alert=error&msg=Maaf anda gagal menambah Barang Masuk Bahan Pelarut');
         }
     }
+    public function update()
+    {
+        $data['id_ujipel'] = $this->input->post('id_ujipel', TRUE);
+        $data['id_pb'] = $this->input->post('id_pb', TRUE);
+        $data['id_barang'] = $this->input->post('id_barang', TRUE);
+        $data['id_supplier'] = $this->input->post('id_supplier', TRUE);
+        $data['tgl_uji'] = $this->convertDate($this->input->post('tgl_uji', TRUE));
+        $data['no_analis'] = $this->input->post('no_analis', TRUE);
+        $data['no_surat_jalan'] = $this->input->post('no_surat_jalan', TRUE);
+        $data['no_batch'] = $this->input->post('no_batch', TRUE);
+        $data['nama_operator'] = $this->input->post('nama_operator', TRUE);
+        $data['pemerian'] = $this->input->post('pemerian', TRUE);
+        $data['penguji'] = $this->input->post('penguji', TRUE);
+        $data['aroma'] = $this->input->post('aroma', TRUE);
+        $data['berat_jenis'] = $this->input->post('berat_jenis', TRUE);
+
+        $respon = $this->M_hasil_pemeriksaan_pel->update($data);
+
+        if ($respon) {
+            header('location:' . base_url('lab/Hasil_pemeriksaan_lab/Hasil_pemeriksaan_pel') . '?alert=success&msg=Selamat anda berhasil mengupdate Bahan Pelarut');
+        } else {
+            header('location:' . base_url('lab/Hasil_pemeriksaan_lab/Hasil_pemeriksaan_pel') . '?alert=error&msg=Maaf anda gagal mengupdate Bahan Pelarut');
+        }
+    }
 
     public function ditolak()
     {

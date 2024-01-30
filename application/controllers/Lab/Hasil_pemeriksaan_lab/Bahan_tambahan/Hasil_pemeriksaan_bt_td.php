@@ -107,6 +107,39 @@ class hasil_pemeriksaan_bt_td extends CI_Controller
         }
     }
 
+    public function update()
+    {
+        $data['id_ujibt'] = $this->input->post('id_ujibt', TRUE);
+        $data['id_pb'] = $this->input->post('id_pb', TRUE);
+        $data['id_barang'] = $this->input->post('id_barang', TRUE);
+        $data['id_supplier'] = $this->input->post('id_supplier', TRUE);
+        $data['tgl_uji'] = $this->convertDate($this->input->post('tgl_uji', TRUE));
+        $data['no_analis'] = $this->input->post('no_analis', TRUE);
+        $data['no_surat_jalan'] = $this->input->post('no_surat_jalan', TRUE);
+        $data['no_batch'] = $this->input->post('no_batch', TRUE);
+        $data['nama_barang'] = $this->input->post('nama_barang', TRUE);
+        $data['nama_supplier'] = $this->input->post('nama_supplier', TRUE);
+        $data['nama_operator'] = $this->input->post('nama_operator', TRUE);
+        $data['pemerian'] = $this->input->post('pemerian', TRUE);
+        $data['kel_h2so4p'] = $this->input->post('kel_h2so4p', TRUE);
+        $data['kel_hcip'] = $this->input->post('kel_hcip', TRUE);
+        $data['kel_air'] = $this->input->post('kel_air', TRUE);
+        $data['identifikasi'] = $this->input->post('identifikasi', TRUE);
+        $data['tio2_h2so4'] = $this->input->post('tio2_h2so4', TRUE);
+        $data['s_pengeringan'] = $this->input->post('s_pengeringan', TRUE);
+        $data['s_pemijaran'] = $this->input->post('s_pemijaran', TRUE);
+        $data['kes_pewarna'] = $this->input->post('kes_pewarna', TRUE);
+        $data['kondisi_py'] = $this->input->post('kondisi_py', TRUE);
+
+        $respon = $this->M_hasil_pemeriksaan_bt_td->update($data);
+
+        if ($respon) {
+            header('location:' . base_url('lab/Hasil_pemeriksaan_lab/Bahan_tambahan/Hasil_pemeriksaan_bt_td') . '?alert=success&msg=Selamat anda berhasil mengupdate Bahan Tambahan (Natrium Benzoat)');
+        } else {
+            header('location:' . base_url('lab/Hasil_pemeriksaan_lab/Bahan_tambahan/Hasil_pemeriksaan_bt_td') . '?alert=error&msg=Maaf anda gagal mengupdate Bahan Tambahan (Natrium Benzoat)');
+        }
+    }
+
     public function ditolak()
     {
         $data['id_ujibt'] = $this->input->post('id_ujibt', TRUE);

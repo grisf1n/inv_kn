@@ -56,9 +56,9 @@
                                                         <th>Tanggal Uji</th>
                                                         <th>No. Po</th>
                                                         <th>Nama Barang</th>
-                                                        <th>Nama Penguji</th>
                                                         <th>Status</th>
                                                         <th class="text-center">Details</th>
+                                                        <th class="text-center">Approval</th>
                                                         <th class="text-center">Aksi</th>
                                                         <th class="text-center">Print Hasil</th>
                                                         <!-- <th class="text-center">Print</th> -->
@@ -80,7 +80,6 @@
                                                             <td><?= $tgl_uji ?></td>
                                                             <td><?= $k['no_batch'] ?></td>
                                                             <td><?= $k['nama_barang'] ?></td>
-                                                            <td><?= $k['penguji'] ?></td>
                                                             <td><?= $k['status'] ?></td>
                                                             <td class="text-center">
                                                                 <div class="btn-group" role="group" aria-label="Basic example">
@@ -104,6 +103,27 @@
                                                                     </div>
                                                                 <?php } ?>
 
+                                                                
+                                                            </td>
+                                                            <td>
+                                                            <?php if ($k['status'] === "Proses") { ?>
+                                                                <?php if ($k['jenis_bahan'] === "Bahan Baku"  || $k['jenis_bahan'] === "BAHAN BAKU" ) { ?>
+                                                                    <div class="btn-group" role="group" aria-label="Basic example">
+                                                                        <button type="button" class="btn btn-primary btn-square btn-sm" data-toggle="modal" data-target="#edit_ujigel" data-id_ujigel="<?= $k['id_ujigel'] ?>" data-id_pb="<?= $k['id_pb'] ?>" data-id_barang="<?= $k['id_barang'] ?>" data-id_supplier="<?= $k['id_supplier'] ?>" data-id_pb="<?= $k['id_pb'] ?>" data-no_batch="<?= $k['no_batch'] ?>" data-no_surat_jalan="<?= $k['no_surat_jalan'] ?>" data-tgl="<?= $tgl_msk ?>" data-tgl_uji="<?= $tgl_uji ?>" data-no_analis="<?= $k['no_analis'] ?>" data-nama_barang="<?= $k['nama_barang'] ?>" data-nama_supplier="<?= $k['nama_supplier'] ?>" data-op_gudang="<?= $k['op_gudang'] ?>" data-dok_pendukung="<?= $k['dok_pendukung'] ?>" data-jenis_kemasan="<?= $k['jenis_kemasan'] ?>" data-jml_kemasan="<?= $k['jml_kemasan'] ?>" data-ditolak_kemasan="<?= $k['ditolak_kemasan'] ?>" data-qty="<?= $k['qty'] ?>" data-ditolak_qty="<?= $k['ditolak_qty'] ?>" data-exp="<?= $tgl_exp ?>" data-mfg="<?= $tgl_mfg ?>" data-tutup="<?= $k['tutup'] ?>" data-wadah="<?= $k['wadah'] ?>" data-label="<?= $k['label'] ?>" data-pemerian="<?= $k['pemerian'] ?>" data-kelarutan="<?= $k['kelarutan'] ?>" data-identifikasi="<?= $k['identifikasi'] ?>" data-bauzat_tl_air="<?= $k['bauzat_tl_air'] ?>" data-trans_larutan="<?= $k['trans_larutan'] ?>" data-s_pengeringan="<?= $k['s_pengeringan'] ?>" data-bloom_st="<?= $k['bloom_st'] ?>" data-viscost="<?= $k['viscost'] ?>" data-viscost_bd="<?= $k['viscost_bd'] ?>" data-ph="<?= $k['ph'] ?>" data-t_isl="<?= $k['t_isl'] ?>" data-sett_point="<?= $k['sett_point'] ?>" data-keasaman="<?= $k['keasaman'] ?>" data-sulfur_do="<?= $k['sulfur_do'] ?>" data-sisa_pmj="<?= $k['sisa_pmj'] ?>" data-uk_part_mesh4="<?= $k['uk_part_mesh4'] ?>" data-uk_part_mesh40="<?= $k['uk_part_mesh40'] ?>" data-kndtv="<?= $k['kndtv'] ?>" data-arsen="<?= $k['arsen'] ?>" data-timbal="<?= $k['timbal'] ?>" data-peroksida="<?= $k['peroksida'] ?>" data-besi="<?= $k['besi'] ?>" data-cromium="<?= $k['cromium'] ?>" data-zinc="<?= $k['zinc'] ?>" data-cm_dna_babi="<?= $k['cm_dna_babi'] ?>" data-m_tb="<?= $k['m_tb'] ?>" data-m_akk="<?= $k['m_akk'] ?>" data-m_ec="<?= $k['m_ec'] ?>" data-m_salmon="<?= $k['m_salmon'] ?>" data-wd_py="<?= $k['wd_py'] ?>" data-penguji="<?= $k['penguji'] ?>">
+                                                                            <i class="feather icon-edit-2"></i>Edit BB
+                                                                        </button>
+                                                                    </div>
+                                                            <?php } ?>
+                                                            <div class="btn-group" role="group" aria-label="Basic example">
+                                                                        <a href="<?= base_url() ?>lab/pemeriksaan_bahan/delete/<?= $k['id_pb'] ?>" class="btn btn-danger btn-square text-light btn-sm" onclick="if (! confirm('Apakah Anda Yakin?')) { return false; }">
+                                                                        <i class="feather icon-trash-2"></i>Hapus
+                                                                        </a>
+                                                                    </div>
+                                                            <?php } ?>
+                                                            </td>
+
+                                                            <!-- Print Hasil -->
+                                                            <td class="text-center">
                                                                 <!-- Print Label Released -->
                                                                 <?php if ($k['status'] === "Released") { ?>
                                                                     <div class="btn-group" role="group" aria-label="Basic example">
@@ -120,9 +140,6 @@
                                                                         </a>
                                                                     </div>
                                                                 <?php } ?>
-                                                            </td>
-                                                            <!-- Print Hasil -->
-                                                            <td class="text-center">
                                                                 <?php if ($k['status'] === "Di Tolak" || $k['status'] === "Released") { ?>
                                                                     <div class="btn-group" role="group" aria-label="Basic example">
                                                                         <a type="button" class="btn btn-warning btn-square btn-sm text-light" onclick="window.open(`<?= base_url() ?>lab/Hasil_pemeriksaan_lab/Hasil_pemeriksaan_gel/pdf_label_hasil/<?= str_replace('/', '--', $k['no_surat_jalan']) ?>`, 'location=yes,height=700,width=1300,scrollbars=yes,status=yes'); " data-id_pb="<?= $k['id_pb'] ?>" data-no_batch="<?= $k['no_batch'] ?>" data-no_surat_jalan="<?= $k['no_surat_jalan'] ?>">
@@ -1622,3 +1639,6 @@
     })
 </script>
 </div>
+<?php
+    $this->view('content/lab/pemeriksaan_bahan/gelatin_edit');
+?>

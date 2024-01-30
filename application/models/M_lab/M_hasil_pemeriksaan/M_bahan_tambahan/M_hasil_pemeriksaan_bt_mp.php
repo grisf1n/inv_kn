@@ -33,6 +33,32 @@ class M_hasil_pemeriksaan_bt_mp extends CI_Model
         return $this->db->query($sql);
     }
 
+    public function update($data)
+    {
+        $id_user = $this->id_user();
+        $sql = "
+        UPDATE `tb_hasil_ujibt_methylparaben`
+        SET 
+        `id_pb` = '$data[id_pb]',
+        `id_barang` = '$data[id_barang]',
+        `id_supplier` = '$data[id_supplier]',
+        `tgl_uji` = '$data[tgl_uji]',
+        `no_analis` = '$data[no_analis]',
+        `penguji` = '$data[penguji]',
+        `pemerian` = '$data[pemerian]',
+        `kelarutan` = '$data[kelarutan]',
+        `identifikasi` = '$data[identifikasi]',
+        `jarak_lebur` = '$data[jarak_lebur]',
+        `keasaman` = '$data[keasaman]',
+        `s_pengeringan` = '$data[s_pengeringan]',
+        `s_pemijaran` = '$data[s_pemijaran]',
+        `p_kadar` = '$data[p_kadar]',
+        `kondisi_py` = '$data[kondisi_py]'
+         WHERE `id_ujibt` = '$data[id_ujibt]'
+        ";
+        return $this->db->query($sql);
+    }
+
     public function approval_rilis($data)
     {
         $id_user = $this->id_user();

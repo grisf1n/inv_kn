@@ -33,6 +33,49 @@ class M_hasil_pemeriksaan_gel extends CI_Model
         return $this->db->query($sql);
     }
 
+    public function update($data)
+    {
+        $id_user = $this->id_user();
+        $sql = "
+        UPDATE `tb_hasil_ujigel`
+        SET
+        `tgl_uji` = '$data[tgl_uji]',
+        `no_analis` = '$data[no_analis]',
+        `pemerian` = '$data[pemerian]',
+        `kelarutan` = '$data[kelarutan]',
+        `identifikasi` = '$data[identifikasi]',
+        `bauzat_tl_air` = '$data[bauzat_tl_air]',
+        `trans_larutan` = '$data[trans_larutan]',
+        `s_pengeringan` = '$data[s_pengeringan]',
+        `bloom_st` = '$data[bloom_st]',
+        `viscost` = '$data[viscost]',
+        `viscost_bd` = '$data[viscost_bd]',
+        `ph` = '$data[ph]',
+        `t_isl` = '$data[t_isl]',
+        `sett_point` = '$data[sett_point]',
+        `keasaman` = '$data[keasaman]',
+        `sulfur_do` = '$data[sulfur_do]',
+        `sisa_pmj` = '$data[sisa_pmj]',
+        `uk_part_mesh4` = '$data[uk_part_mesh4]',
+        `uk_part_mesh40` = '$data[uk_part_mesh40]',
+        `kndtv` = '$data[kndtv]',
+        `arsen` = '$data[arsen]',
+        `timbal` = '$data[timbal]',
+        `peroksida` = '$data[peroksida]',
+        `besi` = '$data[besi]',
+        `cromium` = '$data[cromium]',
+        `zinc` = '$data[zinc]',
+        `cm_dna_babi` = '$data[cm_dna_babi]',
+        `m_tb` = '$data[m_tb]',
+        `m_akk` = '$data[m_akk]',
+        `m_ec` = '$data[m_ec]',
+        `m_salmon` = '$data[m_salmon]',
+        `wd_py` = '$data[wd_py]'
+         WHERE `id_ujigel` = '$data[id_ujigel]'
+        ";
+        return $this->db->query($sql);
+    }
+
     public function approval_rilis($data)
     {
         $sql = "

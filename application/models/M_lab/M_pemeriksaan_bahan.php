@@ -43,17 +43,198 @@ class M_pemeriksaan_bahan extends CI_Model
         return $this->db->query($sql);
     }
 
-    public function cek_karantina()
-    {
-        $sql = "
-            SELECT COUNT(status) as tot_status_karantina FROM `tb_pemeriksaan_bahan` WHERE status = 'Karantina' AND is_deleted = 0";
-        return $this->db->query($sql);
-    }
-
     public function cek_proses()
     {
         $sql = "
             SELECT COUNT(status) as tot_status_proses FROM `tb_pemeriksaan_bahan` WHERE status = 'Proses' AND is_deleted = 0";
+        return $this->db->query($sql);
+    }
+
+    public function update($data)
+    {
+        $id_user = $this->id_user();
+        $sql = "
+            UPDATE `tb_pemeriksaan_bahan` 
+            SET `id_pb` = '$data[id_pb]',
+            `no_batch`='$data[no_batch]',
+            `no_surat_jalan`='$data[no_surat_jalan]',
+            `tgl`='$data[tgl]',
+            `barang`='$data[id_barang]',
+            `supplier`='$data[id_supplier]',
+            `op_gudang`='$data[nama_operator]',
+            `dok_pendukung`='$data[dok_pendukung]',
+            `jenis_kemasan`='$data[jenis_kemasan]',
+            `jml_kemasan`='$data[jml_kemasan]',
+            `ditolak_kemasan`='$data[ditolak_kemasan]',
+            `tutup`='$data[tutup]',
+            `wadah`='$data[wadah]',
+            `label`='$data[label]',
+            `qty`='$data[qty]',
+            `ditolak_qty`='$data[ditolak_qty]',
+            `exp`='$data[exp]',
+            `mfg`='$data[mfg]',
+            `updated_at`= NOW(),`updated_by`='$id_user' 
+            WHERE `id_pb`='$data[id_pb]'
+        ";
+        return $this->db->query($sql);
+        // return $sql;
+    }
+
+    public function delete($data)
+    {
+        $id_user = $this->id_user();
+        // $sql = "
+        // UPDATE `tb_barang_masuk` 
+        // SET `is_deleted`='1',`updated_at`=NOW(),`updated_by`='$id_user' 
+        // WHERE `id_barang_masuk`='$data[id_barang_masuk]'
+        // ";
+
+        $sql = "
+        DELETE FROM `tb_hasil_ujigel`
+         WHERE `id_pb`='$data[id_pb]'
+        ";
+        return $this->db->query($sql);
+    }
+    public function delete_pw($data)
+    {
+        $id_user = $this->id_user();
+        // $sql = "
+        // UPDATE `tb_barang_masuk` 
+        // SET `is_deleted`='1',`updated_at`=NOW(),`updated_by`='$id_user' 
+        // WHERE `id_barang_masuk`='$data[id_barang_masuk]'
+        // ";
+
+        $sql = "
+        DELETE FROM `tb_hasil_ujipewarna`
+         WHERE `id_pb`='$data[id_pb]'
+        ";
+        return $this->db->query($sql);
+    }
+    public function delete_pel($data)
+    {
+        $id_user = $this->id_user();
+        // $sql = "
+        // UPDATE `tb_barang_masuk` 
+        // SET `is_deleted`='1',`updated_at`=NOW(),`updated_by`='$id_user' 
+        // WHERE `id_barang_masuk`='$data[id_barang_masuk]'
+        // ";
+
+        $sql = "
+        DELETE FROM `tb_hasil_ujipel`
+         WHERE `id_pb`='$data[id_pb]'
+        ";
+        return $this->db->query($sql);
+    }
+    public function delete_tp($data)
+    {
+        $id_user = $this->id_user();
+        // $sql = "
+        // UPDATE `tb_barang_masuk` 
+        // SET `is_deleted`='1',`updated_at`=NOW(),`updated_by`='$id_user' 
+        // WHERE `id_barang_masuk`='$data[id_barang_masuk]'
+        // ";
+
+        $sql = "
+        DELETE FROM `tb_hasil_ujitp`
+         WHERE `id_pb`='$data[id_pb]'
+        ";
+        return $this->db->query($sql);
+    }
+    public function delete_cls($data)
+    {
+        $id_user = $this->id_user();
+        // $sql = "
+        // UPDATE `tb_barang_masuk` 
+        // SET `is_deleted`='1',`updated_at`=NOW(),`updated_by`='$id_user' 
+        // WHERE `id_barang_masuk`='$data[id_barang_masuk]'
+        // ";
+
+        $sql = "
+        DELETE FROM `tb_hasil_ujibt_candurinsilverfine`
+         WHERE `id_pb`='$data[id_pb]'
+        ";
+        return $this->db->query($sql);
+    }
+    public function delete_ln($data)
+    {
+        $id_user = $this->id_user();
+        // $sql = "
+        // UPDATE `tb_barang_masuk` 
+        // SET `is_deleted`='1',`updated_at`=NOW(),`updated_by`='$id_user' 
+        // WHERE `id_barang_masuk`='$data[id_barang_masuk]'
+        // ";
+
+        $sql = "
+        DELETE FROM `tb_hasil_ujibt_lecithinadlec`
+         WHERE `id_pb`='$data[id_pb]'
+        ";
+        return $this->db->query($sql);
+    }
+    public function delete_mp($data)
+    {
+        $id_user = $this->id_user();
+        // $sql = "
+        // UPDATE `tb_barang_masuk` 
+        // SET `is_deleted`='1',`updated_at`=NOW(),`updated_by`='$id_user' 
+        // WHERE `id_barang_masuk`='$data[id_barang_masuk]'
+        // ";
+
+        $sql = "
+        DELETE FROM `tb_hasil_ujibt_methylparaben`
+         WHERE `id_pb`='$data[id_pb]'
+        ";
+        return $this->db->query($sql);
+    }
+    public function delete_mb($data)
+    {
+        $id_user = $this->id_user();
+        // $sql = "
+        // UPDATE `tb_barang_masuk` 
+        // SET `is_deleted`='1',`updated_at`=NOW(),`updated_by`='$id_user' 
+        // WHERE `id_barang_masuk`='$data[id_barang_masuk]'
+        // ";
+
+        $sql = "
+        DELETE FROM `tb_hasil_ujibt_natriumbenzoat`
+         WHERE `id_pb`='$data[id_pb]'
+        ";
+        return $this->db->query($sql);
+    }
+    public function delete_sls($data)
+    {
+        $id_user = $this->id_user();
+        // $sql = "
+        // UPDATE `tb_barang_masuk` 
+        // SET `is_deleted`='1',`updated_at`=NOW(),`updated_by`='$id_user' 
+        // WHERE `id_barang_masuk`='$data[id_barang_masuk]'
+        // ";
+
+        $sql = "
+        DELETE FROM `tb_hasil_ujibt_sodiumlaunilsulfat`
+         WHERE `id_pb`='$data[id_pb]'
+        ";
+        return $this->db->query($sql);
+    }
+    public function delete_td($data)
+    {
+        $id_user = $this->id_user();
+        // $sql = "
+        // UPDATE `tb_barang_masuk` 
+        // SET `is_deleted`='1',`updated_at`=NOW(),`updated_by`='$id_user' 
+        // WHERE `id_barang_masuk`='$data[id_barang_masuk]'
+        // ";
+
+        $sql = "
+        DELETE FROM `tb_hasil_ujibt_titaniumdioxide`
+         WHERE `id_pb`='$data[id_pb]'
+        ";
+        return $this->db->query($sql);
+    }
+
+    public function cek_karantina()
+    {
+        $sql = "
+            SELECT COUNT(status) as tot_status_karantina FROM `tb_pemeriksaan_bahan` WHERE status = 'Karantina' AND is_deleted = 0";
         return $this->db->query($sql);
     }
 

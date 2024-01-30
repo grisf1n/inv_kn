@@ -110,6 +110,41 @@ class hasil_pemeriksaan_pw extends CI_Controller
         }
     }
 
+    public function update()
+    {
+        $data['id_ujipewarna'] = $this->input->post('id_ujipewarna', TRUE);
+        $data['id_pb'] = $this->input->post('id_pb', TRUE);
+        $data['id_barang'] = $this->input->post('id_barang', TRUE);
+        $data['id_supplier'] = $this->input->post('id_supplier', TRUE);
+        $data['tgl_uji'] = $this->convertDate($this->input->post('tgl_uji', TRUE));
+        $data['no_analis'] = $this->input->post('no_analis', TRUE);
+        $data['no_surat_jalan'] = $this->input->post('no_surat_jalan', TRUE);
+        $data['no_batch'] = $this->input->post('no_batch', TRUE);
+        $data['nama_barang'] = $this->input->post('nama_barang', TRUE);
+        $data['nama_supplier'] = $this->input->post('nama_supplier', TRUE);
+        $data['nama_operator'] = $this->input->post('nama_operator', TRUE);
+        $data['pemerian'] = $this->input->post('pemerian', TRUE);
+        $data['kelarutan'] = $this->input->post('kelarutan', TRUE);
+        $data['ident_air'] = $this->input->post('ident_air', TRUE);
+        $data['ident_hcip'] = $this->input->post('ident_hcip', TRUE);
+        $data['ident_naohp'] = $this->input->post('ident_naohp', TRUE);
+        $data['ident_naohp'] = $this->input->post('ident_naohp', TRUE);
+        $data['ident_h2so4p'] = $this->input->post('ident_h2so4p', TRUE);
+        $data['ident_t_larutan'] = $this->input->post('ident_t_larutan', TRUE);
+        $data['s_pengeringan'] = $this->input->post('s_pengeringan', TRUE);
+        $data['p_kadar'] = $this->input->post('p_kadar', TRUE);
+        $data['kesamaan_std'] = $this->input->post('kesamaan_std', TRUE);
+        $data['kondisi_py'] = $this->input->post('kondisi_py', TRUE);
+
+        $respon = $this->M_hasil_pemeriksaan_pw->update($data);
+
+        if ($respon) {
+            header('location:' . base_url('lab/Hasil_pemeriksaan_lab/Hasil_pemeriksaan_pw') . '?alert=success&msg=Selamat anda berhasil mengupdate Bahan Pewarna');
+        } else {
+            header('location:' . base_url('lab/Hasil_pemeriksaan_lab/Hasil_pemeriksaan_pw') . '?alert=error&msg=Maaf anda gagal mengupdate Bahan Pewarna');
+        }
+    }
+
     public function ditolak()
     {
         $data['id_ujipewarna'] = $this->input->post('id_ujipewarna', TRUE);

@@ -122,6 +122,53 @@ class hasil_pemeriksaan_tp extends CI_Controller
         }
     }
 
+    public function update()
+    {
+        $data['id_ujitp'] = $this->input->post('id_ujitp', TRUE);
+        $data['id_pb'] = $this->input->post('id_pb', TRUE);
+        $data['id_barang'] = $this->input->post('id_barang', TRUE);
+        $data['id_supplier'] = $this->input->post('id_supplier', TRUE);
+        $data['tgl_uji'] = $this->convertDate($this->input->post('tgl_uji', TRUE));
+        $data['no_analis'] = $this->input->post('no_analis', TRUE);
+        $data['no_surat_jalan'] = $this->input->post('no_surat_jalan', TRUE);
+        $data['no_batch'] = $this->input->post('no_batch', TRUE);
+        $data['nama_barang'] = $this->input->post('nama_barang', TRUE);
+        $data['nama_supplier'] = $this->input->post('nama_supplier', TRUE);
+        $data['nama_operator'] = $this->input->post('nama_operator', TRUE);
+        $data['pemerian1'] = $this->input->post('pemerian1', TRUE);
+        $data['pemerian2'] = $this->input->post('pemerian2', TRUE);
+        $data['pemerian3'] = $this->input->post('pemerian3', TRUE);
+        $data['pemerian4'] = $this->input->post('pemerian4', TRUE);
+        $data['b_bruto1'] = $this->input->post('b_bruto1', TRUE);
+        $data['b_bruto2'] = $this->input->post('b_bruto2', TRUE);
+        $data['b_bruto3'] = $this->input->post('b_bruto3', TRUE);
+        $data['b_bruto4'] = $this->input->post('b_bruto4', TRUE);
+        $data['kekentalan1'] = $this->input->post('kekentalan1', TRUE);
+        $data['kekentalan2'] = $this->input->post('kekentalan2', TRUE);
+        $data['kekentalan3'] = $this->input->post('kekentalan3', TRUE);
+        $data['kekentalan4'] = $this->input->post('kekentalan4', TRUE);
+        $data['waktu_p1'] = $this->input->post('waktu_p1', TRUE);
+        $data['waktu_p2'] = $this->input->post('waktu_p2', TRUE);
+        $data['waktu_p3'] = $this->input->post('waktu_p3', TRUE);
+        $data['waktu_p4'] = $this->input->post('waktu_p4', TRUE);
+        $data['kondisi_sp1'] = $this->input->post('kondisi_sp1', TRUE);
+        $data['kondisi_sp2'] = $this->input->post('kondisi_sp2', TRUE);
+        $data['kondisi_sp3'] = $this->input->post('kondisi_sp3', TRUE);
+        $data['kondisi_sp4'] = $this->input->post('kondisi_sp4', TRUE);
+        $data['kondisi_py1'] = $this->input->post('kondisi_py1', TRUE);
+        $data['kondisi_py2'] = $this->input->post('kondisi_py2', TRUE);
+        $data['kondisi_py3'] = $this->input->post('kondisi_py3', TRUE);
+        $data['kondisi_py4'] = $this->input->post('kondisi_py4', TRUE);
+
+        $respon = $this->M_hasil_pemeriksaan_tp->update($data);
+
+        if ($respon) {
+            header('location:' . base_url('lab/Hasil_pemeriksaan_lab/Hasil_pemeriksaan_tp') . '?alert=success&msg=Selamat anda berhasil mengupdate Bahan Tinta Print');
+        } else {
+            header('location:' . base_url('lab/Hasil_pemeriksaan_lab/Hasil_pemeriksaan_tp') . '?alert=error&msg=Maaf anda gagal mengupdate Bahan Tinta Print');
+        }
+    }
+
     public function ditolak()
     {
         $data['id_ujitp'] = $this->input->post('id_ujitp', TRUE);

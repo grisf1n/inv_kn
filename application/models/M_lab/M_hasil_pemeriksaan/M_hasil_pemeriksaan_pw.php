@@ -33,6 +33,34 @@ class M_hasil_pemeriksaan_pw extends CI_Model
         return $this->db->query($sql);
     }
 
+    public function update($data)
+    {
+        $id_user = $this->id_user();
+        $sql = "
+        UPDATE `tb_hasil_ujipewarna`
+        SET 
+        `id_pb` = '$data[id_pb]',
+        `id_barang` = '$data[id_barang]',
+        `id_supplier` = '$data[id_supplier]',
+        `tgl_uji` = '$data[tgl_uji]',
+        `no_analis` = '$data[no_analis]',
+        `penguji` = '$data[penguji]',
+        `pemerian` = '$data[pemerian]',
+        `kelarutan` = '$data[kelarutan]',
+        `ident_air` = '$data[ident_air]',
+        `ident_hcip` = '$data[ident_hcip]',
+        `ident_naohp` = '$data[ident_naohp]',
+        `ident_h2so4p` = '$data[ident_h2so4p]',
+        `ident_t_larutan` = '$data[ident_t_larutan]',
+        `s_pengeringan` = '$data[s_pengeringan]',
+        `p_kadar` = '$data[p_kadar]',
+        `kesamaan_std` = '$data[kesamaan_std]',
+        `kondisi_py` = '$data[kondisi_py]'
+         WHERE `id_ujipewarna` = '$data[id_ujipewarna]'
+        ";
+        return $this->db->query($sql);
+    }
+
     public function approval_rilis($data)
     {
         $id_user = $this->id_user();

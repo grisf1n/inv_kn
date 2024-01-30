@@ -102,6 +102,33 @@ class hasil_pemeriksaan_bt_csf extends CI_Controller
         }
     }
 
+    public function update()
+    {
+        $data['id_ujibt'] = $this->input->post('id_ujibt', TRUE);
+        $data['id_pb'] = $this->input->post('id_pb', TRUE);
+        $data['id_barang'] = $this->input->post('id_barang', TRUE);
+        $data['id_supplier'] = $this->input->post('id_supplier', TRUE);
+        $data['tgl_uji'] = $this->convertDate($this->input->post('tgl_uji', TRUE));
+        $data['no_analis'] = $this->input->post('no_analis', TRUE);
+        $data['no_surat_jalan'] = $this->input->post('no_surat_jalan', TRUE);
+        $data['no_batch'] = $this->input->post('no_batch', TRUE);
+        $data['nama_barang'] = $this->input->post('nama_barang', TRUE);
+        $data['nama_supplier'] = $this->input->post('nama_supplier', TRUE);
+        $data['nama_operator'] = $this->input->post('nama_operator', TRUE);
+        $data['pemerian'] = $this->input->post('pemerian', TRUE);
+        $data['s_pengeringan'] = $this->input->post('s_pengeringan', TRUE);
+        $data['ph'] = $this->input->post('ph', TRUE);
+        $data['kondisi_py'] = $this->input->post('kondisi_py', TRUE);
+
+        $respon = $this->M_hasil_pemeriksaan_bt_csf->update($data);
+
+        if ($respon) {
+            header('location:' . base_url('lab/Hasil_pemeriksaan_lab/Bahan_tambahan/Hasil_pemeriksaan_bt_csf') . '?alert=success&msg=Selamat anda berhasil melakukan Uji Bahan Tambahan (Candurin Silver Fine)');
+        } else {
+            header('location:' . base_url('lab/Hasil_pemeriksaan_lab/Bahan_tambahan/Hasil_pemeriksaan_bt_csf') . '?alert=error&msg=Maaf anda gagal melakukan Uji Bahan Tambahan (Candurin Silver Fine)');
+        }
+    }
+
     public function ditolak()
     {
         $data['id_ujibt'] = $this->input->post('id_ujibt', TRUE);

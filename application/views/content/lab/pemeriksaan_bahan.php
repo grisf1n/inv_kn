@@ -76,7 +76,9 @@
                                                                     </button>
                                                                 </div>
                                                             </td>
+                                                        
                                                             <td class="text-right">
+                                                                <center>
                                                                 <?php if ($k['jenis_bahan'] === "Bahan Baku" && $k['status'] === "Karantina" || $k['jenis_bahan'] === "BAHAN BAKU" && $k['status'] === "Karantina") { ?>
                                                                     <div class="btn-group" role="group" aria-label="Basic example">
                                                                         <button type="button" class="btn btn-primary btn-square btn-sm" data-toggle="modal" data-target="#add_ujigel" data-id_pb="<?= $k['id_pb'] ?>" data-id_barang="<?= $k['id_barang'] ?>" data-id_supplier="<?= $k['id_supplier'] ?>" data-no_surat_jalan="<?= $k['no_surat_jalan'] ?>" data-no_batch="<?= $k['no_batch'] ?>" data-tgl="<?= $tgl_msk ?>" data-nama_barang="<?= $k['nama_barang'] ?>" data-nama_supplier="<?= $k['nama_supplier'] ?>" data-op_gudang="<?= $k['op_gudang'] ?>" data-dok_pendukung="<?= $k['dok_pendukung'] ?>" data-jenis_kemasan="<?= $k['jenis_kemasan'] ?>" data-jml_kemasan="<?= $k['jml_kemasan'] ?>" data-tutup="<?= $k['tutup'] ?>" data-wadah="<?= $k['wadah'] ?>" data-label="<?= $k['label'] ?>" data-qty="<?= $k['qty'] ?>" data-exp="<?= $exp ?>" data-mfg="<?= $mfg ?>">
@@ -107,7 +109,7 @@
                                                                 <?php }
 
                                                                 // Bahan Tambahan Natrium Benzoat
-                                                                if ($k['nama_barang'] === "Natrium Benzoat" && $k['status'] === "Karantina" || $k['nama_barang'] === "NATRIUM BENZOAT" && $k['status'] === "Karantina") { ?>
+                                                                if ($k['nama_barang'] === "NATRIUM BENZOAT" && $k['status'] === "Karantina" || $k['nama_barang'] === "NATRIUM BENZOAT" && $k['status'] === "Karantina") { ?>
                                                                     <div class="btn-group" role="group" aria-label="Basic example">
                                                                         <button type="button" class="btn btn-primary btn-square btn-sm" data-toggle="modal" data-target="#add_ujinb" data-id_pb="<?= $k['id_pb'] ?>" data-id_barang="<?= $k['id_barang'] ?>" data-id_supplier="<?= $k['id_supplier'] ?>" data-no_surat_jalan="<?= $k['no_surat_jalan'] ?>" data-no_batch="<?= $k['no_batch'] ?>" data-tgl="<?= $tgl_msk ?>" data-nama_barang="<?= $k['nama_barang'] ?>" data-nama_supplier="<?= $k['nama_supplier'] ?>" data-op_gudang="<?= $k['op_gudang'] ?>" data-dok_pendukung="<?= $k['dok_pendukung'] ?>" data-jenis_kemasan="<?= $k['jenis_kemasan'] ?>" data-jml_kemasan="<?= $k['jml_kemasan'] ?>" data-tutup="<?= $k['tutup'] ?>" data-wadah="<?= $k['wadah'] ?>" data-label="<?= $k['label'] ?>" data-qty="<?= $k['qty'] ?>" data-exp="<?= $exp ?>" data-mfg="<?= $mfg ?>">
                                                                             <i class="feather icon-edit-2"></i>Uji BT
@@ -116,7 +118,7 @@
                                                                 <?php }
 
                                                                 // Bahan Tambahan Methyl Paraben
-                                                                if ($k['nama_barang'] === "Methyl Paraben" && $k['status'] === "Karantina" || $k['jenis_bahan'] === "METHYL PARABEN" && $k['status'] === "Karantina") { ?>
+                                                                if ($k['nama_barang'] === "METHYL PARABEN" && $k['status'] === "Karantina" || $k['jenis_bahan'] === "METHYL PARABEN" && $k['status'] === "Karantina") { ?>
                                                                     <div class="btn-group" role="group" aria-label="Basic example">
                                                                         <button type="button" class="btn btn-primary btn-square btn-sm" data-toggle="modal" data-target="#add_ujimp" data-id_pb="<?= $k['id_pb'] ?>" data-id_barang="<?= $k['id_barang'] ?>" data-id_supplier="<?= $k['id_supplier'] ?>" data-no_surat_jalan="<?= $k['no_surat_jalan'] ?>" data-no_batch="<?= $k['no_batch'] ?>" data-tgl="<?= $tgl_msk ?>" data-nama_barang="<?= $k['nama_barang'] ?>" data-nama_supplier="<?= $k['nama_supplier'] ?>" data-op_gudang="<?= $k['op_gudang'] ?>" data-dok_pendukung="<?= $k['dok_pendukung'] ?>" data-jenis_kemasan="<?= $k['jenis_kemasan'] ?>" data-jml_kemasan="<?= $k['jml_kemasan'] ?>" data-tutup="<?= $k['tutup'] ?>" data-wadah="<?= $k['wadah'] ?>" data-label="<?= $k['label'] ?>" data-qty="<?= $k['qty'] ?>" data-exp="<?= $exp ?>" data-mfg="<?= $mfg ?>">
                                                                             <i class="feather icon-edit-2"></i>Uji BT
@@ -125,7 +127,7 @@
                                                                 <?php }
 
                                                                 // Bahan Tambahan Lecithin Adlec
-                                                                if ($k['nama_barang'] === "Lecithin Adlec" && $k['status'] === "Karantina" || $k['jenis_bahan'] === "LECITHIN ADLEC" && $k['status'] === "Karantina") { ?>
+                                                                if ($k['nama_barang'] === "LECITHIN ADLEC" && $k['status'] === "Karantina" || $k['jenis_bahan'] === "LECITHIN ADLEC" && $k['status'] === "Karantina") { ?>
                                                                     <div class="btn-group" role="group" aria-label="Basic example">
                                                                         <button type="button" class="btn btn-primary btn-square btn-sm" data-toggle="modal" data-target="#add_ujila" data-id_pb="<?= $k['id_pb'] ?>" data-id_barang="<?= $k['id_barang'] ?>" data-id_supplier="<?= $k['id_supplier'] ?>" data-no_surat_jalan="<?= $k['no_surat_jalan'] ?>" data-no_batch="<?= $k['no_batch'] ?>" data-tgl="<?= $tgl_msk ?>" data-nama_barang="<?= $k['nama_barang'] ?>" data-nama_supplier="<?= $k['nama_supplier'] ?>" data-op_gudang="<?= $k['op_gudang'] ?>" data-dok_pendukung="<?= $k['dok_pendukung'] ?>" data-jenis_kemasan="<?= $k['jenis_kemasan'] ?>" data-jml_kemasan="<?= $k['jml_kemasan'] ?>" data-tutup="<?= $k['tutup'] ?>" data-wadah="<?= $k['wadah'] ?>" data-label="<?= $k['label'] ?>" data-qty="<?= $k['qty'] ?>" data-exp="<?= $exp ?>" data-mfg="<?= $mfg ?>">
                                                                             <i class="feather icon-edit-2"></i>Uji BT
@@ -134,7 +136,7 @@
                                                                 <?php }
 
                                                                 // Bahan Tambahan Candurin Silver Fine
-                                                                if ($k['nama_barang'] === "Candurin Silver Fine" && $k['status'] === "Karantina" || $k['jenis_bahan'] === "CANDURIN SILVER FINE" && $k['status'] === "Karantina") { ?>
+                                                                if ($k['nama_barang'] === "CANDURIN SILVER FINE" && $k['status'] === "Karantina" || $k['jenis_bahan'] === "CANDURIN SILVER FINE" && $k['status'] === "Karantina") { ?>
                                                                     <div class="btn-group" role="group" aria-label="Basic example">
                                                                         <button type="button" class="btn btn-primary btn-square btn-sm" data-toggle="modal" data-target="#add_ujicsf" data-id_pb="<?= $k['id_pb'] ?>" data-id_barang="<?= $k['id_barang'] ?>" data-id_supplier="<?= $k['id_supplier'] ?>" data-no_surat_jalan="<?= $k['no_surat_jalan'] ?>" data-no_batch="<?= $k['no_batch'] ?>" data-tgl="<?= $tgl_msk ?>" data-nama_barang="<?= $k['nama_barang'] ?>" data-nama_supplier="<?= $k['nama_supplier'] ?>" data-op_gudang="<?= $k['op_gudang'] ?>" data-dok_pendukung="<?= $k['dok_pendukung'] ?>" data-jenis_kemasan="<?= $k['jenis_kemasan'] ?>" data-jml_kemasan="<?= $k['jml_kemasan'] ?>" data-tutup="<?= $k['tutup'] ?>" data-wadah="<?= $k['wadah'] ?>" data-label="<?= $k['label'] ?>" data-qty="<?= $k['qty'] ?>" data-exp="<?= $exp ?>" data-mfg="<?= $mfg ?>">
                                                                             <i class="feather icon-edit-2"></i>Uji BT
@@ -143,7 +145,7 @@
                                                                 <?php }
 
                                                                 // Bahan Tambahan Sodium Launil Sulfat
-                                                                if ($k['nama_barang'] === "Sodium Launil Sulfat" && $k['status'] === "Karantina" || $k['jenis_bahan'] === "SODIUM LAUNIL SULFAT" && $k['status'] === "Karantina") { ?>
+                                                                if ($k['nama_barang'] === "SODIUM LAUNIL SULFAT" && $k['status'] === "Karantina" || $k['jenis_bahan'] === "SODIUM LAUNIL SULFAT" && $k['status'] === "Karantina") { ?>
                                                                     <div class="btn-group" role="group" aria-label="Basic example">
                                                                         <button type="button" class="btn btn-primary btn-square btn-sm" data-toggle="modal" data-target="#add_ujisls" data-id_pb="<?= $k['id_pb'] ?>" data-id_barang="<?= $k['id_barang'] ?>" data-id_supplier="<?= $k['id_supplier'] ?>" data-no_surat_jalan="<?= $k['no_surat_jalan'] ?>" data-no_batch="<?= $k['no_batch'] ?>" data-tgl="<?= $tgl_msk ?>" data-nama_barang="<?= $k['nama_barang'] ?>" data-nama_supplier="<?= $k['nama_supplier'] ?>" data-op_gudang="<?= $k['op_gudang'] ?>" data-dok_pendukung="<?= $k['dok_pendukung'] ?>" data-jenis_kemasan="<?= $k['jenis_kemasan'] ?>" data-jml_kemasan="<?= $k['jml_kemasan'] ?>" data-tutup="<?= $k['tutup'] ?>" data-wadah="<?= $k['wadah'] ?>" data-label="<?= $k['label'] ?>" data-qty="<?= $k['qty'] ?>" data-exp="<?= $exp ?>" data-mfg="<?= $mfg ?>">
                                                                             <i class="feather icon-edit-2"></i>Uji BT
@@ -152,7 +154,7 @@
                                                                 <?php }
 
                                                                 // Bahan Tambahan Titanium Dioxide
-                                                                if ($k['nama_barang'] === "Titanium Dioxide" && $k['status'] === "Karantina" || $k['jenis_bahan'] === "TITANIUM DIOXIDE" && $k['status'] === "Karantina") { ?>
+                                                                if ($k['nama_barang'] === "TITANIUM DIOXID" && $k['status'] === "Karantina" || $k['jenis_bahan'] === "TITANIUM DIOXID" && $k['status'] === "KarantiEna") { ?>
                                                                     <div class="btn-group" role="group" aria-label="Basic example">
                                                                         <button type="button" class="btn btn-primary btn-square btn-sm" data-toggle="modal" data-target="#add_ujitd" data-id_pb="<?= $k['id_pb'] ?>" data-id_barang="<?= $k['id_barang'] ?>" data-id_supplier="<?= $k['id_supplier'] ?>" data-no_surat_jalan="<?= $k['no_surat_jalan'] ?>" data-no_batch="<?= $k['no_batch'] ?>" data-tgl="<?= $tgl_msk ?>" data-nama_barang="<?= $k['nama_barang'] ?>" data-nama_supplier="<?= $k['nama_supplier'] ?>" data-op_gudang="<?= $k['op_gudang'] ?>" data-dok_pendukung="<?= $k['dok_pendukung'] ?>" data-jenis_kemasan="<?= $k['jenis_kemasan'] ?>" data-jml_kemasan="<?= $k['jml_kemasan'] ?>" data-tutup="<?= $k['tutup'] ?>" data-wadah="<?= $k['wadah'] ?>" data-label="<?= $k['label'] ?>" data-qty="<?= $k['qty'] ?>" data-exp="<?= $exp ?>" data-mfg="<?= $mfg ?>">
                                                                             <i class="feather icon-edit-2"></i>Uji BT
@@ -160,8 +162,10 @@
                                                                     </div>
                                                                 <?php } ?>
                                                             </td>
+                                                            </center>
                                                             </tr>
                                                         <?php } ?>
+                                                        
                                                 </tbody>
                                             </table>
                                         </div>
@@ -177,6 +181,8 @@
 </section>
 
 <?php
+
+//Add Data
 // Modal Form Gelatin/Bahan Baku
 $this->view('content/lab/pemeriksaan_bahan/gelatin');
 // Modal Form Pelarut
@@ -197,6 +203,28 @@ $this->view('content/lab/pemeriksaan_bahan_tambahan/candurinsilverfine');
 $this->view('content/lab/pemeriksaan_bahan_tambahan/sodiumlaunilsulfat');
 // Modal Form Candurin Titanium Dioxide
 $this->view('content/lab/pemeriksaan_bahan_tambahan/titaniumdioxide');
+
+//Edit Data
+//Modal Form Edit Gelatin/Bahan Baku
+$this->view('content/lab/pemeriksaan_bahan/gelatin_edit');
+//Modal Form Edit Pelarut
+$this->view('content/lab/pemeriksaan_bahan/pelarut_edit');
+//Modal Form Edit Pewarna
+$this->view('content/lab/pemeriksaan_bahan/pewarna_edit');
+//Modal Form Edit Tinta Print
+$this->view('content/lab/pemeriksaan_bahan/tintaprint_edit');
+// Modal Form Edit Natrium Benzoat
+$this->view('content/lab/pemeriksaan_bahan_tambahan/natriumbenzoat_edit');
+// Modal Form Edit Methyl Paraben
+$this->view('content/lab/pemeriksaan_bahan_tambahan/methylparaben_edit');
+// // Modal Form Edit Lecithin Adlec
+$this->view('content/lab/pemeriksaan_bahan_tambahan/lecithinadlec_edit');
+// // Modal Form Edit Candurin Silver Fine
+$this->view('content/lab/pemeriksaan_bahan_tambahan/candurinsilverfine_edit');
+// // Modal Form Edit Candurin Sodium Launil Sulfat
+$this->view('content/lab/pemeriksaan_bahan_tambahan/sodiumlaunilsulfat_edit');
+// // Modal Form Edit Candurin Titanium Dioxide
+$this->view('content/lab/pemeriksaan_bahan_tambahan/titaniumdioxide_edit');
 ?>
 
 <!-- Modal Detail -->

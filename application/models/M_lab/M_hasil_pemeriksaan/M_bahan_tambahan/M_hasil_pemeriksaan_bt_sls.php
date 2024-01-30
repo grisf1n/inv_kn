@@ -33,6 +33,28 @@ class M_hasil_pemeriksaan_bt_sls extends CI_Model
         return $this->db->query($sql);
     }
 
+    public function update($data)
+    {
+        $id_user = $this->id_user();
+        $sql = "
+        UPDATE `tb_hasil_ujibt_sodiumlaunilsulfat`
+        SET 
+        `id_pb` = '$data[id_pb]',
+        `id_barang` = '$data[id_barang]',
+        `id_supplier` = '$data[id_supplier]',
+        `tgl_uji` = '$data[tgl_uji]',
+        `no_analis` = '$data[no_analis]',
+        `penguji` = '$data[penguji]',
+        `pemerian` = '$data[pemerian]',
+        `kel_air` = '$data[kel_air]',
+        `identifikasi_ss` = '$data[identifikasi_ss]',
+        `kadar` = '$data[kadar]',
+        `kondisi_py` = '$data[kondisi_py]'
+         WHERE `id_ujibt` = '$data[id_ujibt]'
+        ";
+        return $this->db->query($sql);
+    }
+
     public function approval_rilis($data)
     {
         $id_user = $this->id_user();
