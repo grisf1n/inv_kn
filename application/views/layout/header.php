@@ -18,87 +18,9 @@ $notif = $this->M_barang_masuk->get()->result_array();
     <div class="collapse navbar-collapse">
         <ul class="navbar-nav mr-auto">
             <li><a href="javascript:" class="full-screen" onclick="javascript:toggleFullScreen()"><i class="feather icon-maximize"></i></a></li>
-            <!-- <li class="nav-item dropdown">
-                    <a class="dropdown-toggle" href="javascript:" data-toggle="dropdown">Dropdown</a>
-                    <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="javascript:">Action</a></li>
-                        <li><a class="dropdown-item" href="javascript:">Another action</a></li>
-                        <li><a class="dropdown-item" href="javascript:">Something else here</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item">
-                    <div class="main-search">
-                        <div class="input-group">
-                            <input type="text" id="m-search" class="form-control" placeholder="Search . . .">
-                            <a href="javascript:" class="input-group-append search-close">
-                                <i class="feather icon-x input-group-text"></i>
-                            </a>
-                            <span class="input-group-append search-btn btn btn-primary">
-                                <i class="feather icon-search input-group-text"></i>
-                            </span>
-                        </div>
-                    </div>
-                </li> -->
         </ul>
         <ul class="navbar-nav ml-auto">
             <li>
-                <div class="dropdown">
-                    <a class="dropdown-toggle" href="javascript:" data-toggle="dropdown"><i class="icon feather icon-bell"></i></a>
-                    <div class="dropdown-menu dropdown-menu-right notification">
-                        <div class="noti-head">
-                            <h6 class="d-inline-block m-b-0">Notifications</h6>
-                            <div class="float-right">
-                                <a href="javascript:" class="m-r-10">Mark As Read</a>
-                                <a href="javascript:">Clear All</a>
-                            </div>
-                        </div>
-                        <ul class="noti-body">
-                            <li class="n-title">
-                                <p class="m-b-0">NEW</p>
-                            </li>
-                            <li class="notification">
-                                <div class="media">
-                                    <img class="img-radius" src="assets/images/user/avatar-1.jpg" alt="Generic placeholder image">
-                                    <div class="media-body">
-                                        <?php foreach ($notif as $k) {
-                                            $waktu = $k['created_at'];
-                                            $waktu_baru = explode(" ", $waktu);
-                                            if ($k['status'] === "Proses") {
-                                        ?>
-                                                <p><strong><?= $k['op_gudang'] ?></strong><span class="n-time text-muted"><i class="icon feather icon-clock m-r-10"></i>30 min</span></p>
-                                                <p>New ticket Added</p>
-                                        <?php }
-                                        } ?>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="n-title">
-                                <p class="m-b-0">EARLIER</p>
-                            </li>
-                            <li class="notification">
-                                <div class="media">
-                                    <img class="img-radius" src="assets/images/user/avatar-2.jpg" alt="Generic placeholder image">
-                                    <div class="media-body">
-                                        <p><strong>Joseph William</strong><span class="n-time text-muted"><i class="icon feather icon-clock m-r-10"></i>30 min</span></p>
-                                        <p>Prchace New Theme and make payment</p>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="notification">
-                                <div class="media">
-                                    <img class="img-radius" src="assets/images/user/avatar-3.jpg" alt="Generic placeholder image">
-                                    <div class="media-body">
-                                        <p><strong>Sara Soudein</strong><span class="n-time text-muted"><i class="icon feather icon-clock m-r-10"></i>30 min</span></p>
-                                        <p>currently login</p>
-                                    </div>
-                                </div>
-                            </li>
-                        </ul>
-                        <div class="noti-footer">
-                            <a href="javascript:">show all</a>
-                        </div>
-                    </div>
-                </div>
             </li>
             <li>
                 <div class="dropdown drp-user">
@@ -130,7 +52,7 @@ $notif = $this->M_barang_masuk->get()->result_array();
                             </a>
                         </div>
                         <ul class="pro-body">
-                        
+                            <li><a href="javascript:" data-toggle="modal" data-target="#ganti_password" class="dropdown-item"><i class="feather icon-settings"></i> Ganti Password</a></li>
                             <li><a href="javascript:" data-toggle="modal" data-target="#profil" class="dropdown-item"><i class="feather icon-user"></i> Profile</a></li>
                         </ul>
                     </div>
@@ -146,7 +68,7 @@ $notif = $this->M_barang_masuk->get()->result_array();
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Edit Profil</h5>
+                <h5 class="modal-title" id="exampleModalLabel">Profil</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -197,21 +119,60 @@ $notif = $this->M_barang_masuk->get()->result_array();
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
-            <form method="post" action="<?= base_url() ?>users/ganti_password">
+            <form method="post" action="<?= base_url() ?>users/users/ganti_password">
                 <div class="modal-body">
-                    <div class="form-group">
-                        <label for="exampleFormControlInput1">Password Baru</label>
-                        <input type="text" class="form-control" id="" name="password_baru" placeholder="Password Baru anda disini" maxlength="100" required>
+                    <div class="input-group mb-4">
+                        <input type="password" class="form-control" id="password_baru" name="password_baru" placeholder="Masukan password baru anda" maxlength="100" autocomplete="off" required>
+                              <div class="input-group-append">
+
+                                <!-- kita pasang onclick untuk merubah icon buka/tutup mata setiap diklik  -->
+                                  <span id="mybutton1" onclick="change1()" class="input-group-text">
+
+                                <!-- icon mata bawaan bootstrap  -->
+                                    <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-eye-fill" fill="currentColor"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z" />
+                                        <path fill-rule="evenodd"
+                                        d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" />
+                                    </svg>
+                                  </span>
+                              </div>
                     </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlInput1">Ulang Password Baru</label>
-                        <input type="text" class="form-control" id="" name="ulang_password_baru" placeholder="Ulang Password Baru anda disini" maxlength="100" required>
+                    <div class="input-group mb-4">
+                        <input type="password" class="form-control" id="ulang_password_baru" name="ulang_password_baru" placeholder="Ulangi Password Baru anda Disini" maxlength="100" autocomplete="off" required>
+                              <div class="input-group-append">
+
+                                <!-- kita pasang onclick untuk merubah icon buka/tutup mata setiap diklik  -->
+                                  <span id="mybutton2" onclick="change2()" class="input-group-text">
+
+                                <!-- icon mata bawaan bootstrap  -->
+                                    <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-eye-fill" fill="currentColor"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z" />
+                                        <path fill-rule="evenodd"
+                                        d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" />
+                                    </svg>
+                                  </span>
+                              </div>
                     </div>
-                    <div class="form-group">
-                        <label for="exampleFormControlInput1">Password Lama</label>
+                    <div class="input-group mb-4">
                         <input type="hidden" id="" name="id_user" value="<?= $this->session->userdata('id_user') ?>">
                         <input type="hidden" id="" name="username" value="<?= $this->session->userdata('username') ?>">
-                        <input type="password" class="form-control" id="e_nama" name="password" placeholder="Masukan password lama anda" maxlength="100" required>
+                        <input type="password" class="form-control" id="password" name="password" placeholder="Masukan password lama anda" maxlength="100" required>
+                              <div class="input-group-append">
+
+                                <!-- kita pasang onclick untuk merubah icon buka/tutup mata setiap diklik  -->
+                                  <span id="mybutton" onclick="change()" class="input-group-text">
+
+                                <!-- icon mata bawaan bootstrap  -->
+                                    <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-eye-fill" fill="currentColor"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z" />
+                                        <path fill-rule="evenodd"
+                                        d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" />
+                                    </svg>
+                                  </span>
+                              </div>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -222,3 +183,106 @@ $notif = $this->M_barang_masuk->get()->result_array();
         </div>
     </div>
 </div>
+
+<script>
+            // membuat fungsi change
+            function change() {
+    
+                // membuat variabel berisi tipe input dari id='pass', id='pass' adalah form input password 
+                var x = document.getElementById('password').type;
+    
+                //membuat if kondisi, jika tipe x adalah password maka jalankan perintah di bawahnya
+                if (x == 'password') {
+    
+                    //ubah form input password menjadi text
+                    document.getElementById('password').type = 'text';
+                    
+                    //ubah icon mata terbuka menjadi tertutup
+                    document.getElementById('mybutton').innerHTML = `<svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-eye-slash-fill" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                                                    <path d="M10.79 12.912l-1.614-1.615a3.5 3.5 0 0 1-4.474-4.474l-2.06-2.06C.938 6.278 0 8 0 8s3 5.5 8 5.5a7.029 7.029 0 0 0 2.79-.588zM5.21 3.088A7.028 7.028 0 0 1 8 2.5c5 0 8 5.5 8 5.5s-.939 1.721-2.641 3.238l-2.062-2.062a3.5 3.5 0 0 0-4.474-4.474L5.21 3.089z"/>
+                                                                    <path d="M5.525 7.646a2.5 2.5 0 0 0 2.829 2.829l-2.83-2.829zm4.95.708l-2.829-2.83a2.5 2.5 0 0 1 2.829 2.829z"/>
+                                                                    <path fill-rule="evenodd" d="M13.646 14.354l-12-12 .708-.708 12 12-.708.708z"/>
+                                                                    </svg>`;
+                }
+                else {
+    
+                    //ubah form input password menjadi text
+                    document.getElementById('password').type = 'password';
+    
+                    //ubah icon mata terbuka menjadi tertutup
+                    document.getElementById('mybutton').innerHTML = `<svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-eye-fill" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                                                    <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/>
+                                                                    <path fill-rule="evenodd" d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/>
+                                                                    </svg>`;
+                }
+            }
+        </script>
+
+<script>
+            // membuat fungsi change
+            function change1() {
+    
+                // membuat variabel berisi tipe input dari id='pass', id='pass' adalah form input password 
+                var x = document.getElementById('password_baru').type;
+    
+                //membuat if kondisi, jika tipe x adalah password maka jalankan perintah di bawahnya
+                if (x == 'password') {
+    
+                    //ubah form input password menjadi text
+                    document.getElementById('password_baru').type = 'text';
+                    
+                    //ubah icon mata terbuka menjadi tertutup
+                    document.getElementById('mybutton1').innerHTML = `<svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-eye-slash-fill" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                                                    <path d="M10.79 12.912l-1.614-1.615a3.5 3.5 0 0 1-4.474-4.474l-2.06-2.06C.938 6.278 0 8 0 8s3 5.5 8 5.5a7.029 7.029 0 0 0 2.79-.588zM5.21 3.088A7.028 7.028 0 0 1 8 2.5c5 0 8 5.5 8 5.5s-.939 1.721-2.641 3.238l-2.062-2.062a3.5 3.5 0 0 0-4.474-4.474L5.21 3.089z"/>
+                                                                    <path d="M5.525 7.646a2.5 2.5 0 0 0 2.829 2.829l-2.83-2.829zm4.95.708l-2.829-2.83a2.5 2.5 0 0 1 2.829 2.829z"/>
+                                                                    <path fill-rule="evenodd" d="M13.646 14.354l-12-12 .708-.708 12 12-.708.708z"/>
+                                                                    </svg>`;
+                }
+                else {
+    
+                    //ubah form input password menjadi text
+                    document.getElementById('password_baru').type = 'password';
+    
+                    //ubah icon mata terbuka menjadi tertutup
+                    document.getElementById('mybutton1').innerHTML = `<svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-eye-fill" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                                                    <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/>
+                                                                    <path fill-rule="evenodd" d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/>
+                                                                    </svg>`;
+                }
+            }
+        </script>
+
+<script>
+            // membuat fungsi change
+            function change2() {
+    
+                // membuat variabel berisi tipe input dari id='pass', id='pass' adalah form input password 
+                var x = document.getElementById('ulang_password_baru').type;
+    
+                //membuat if kondisi, jika tipe x adalah password maka jalankan perintah di bawahnya
+                if (x == 'password') {
+    
+                    //ubah form input password menjadi text
+                    document.getElementById('ulang_password_baru').type = 'text';
+                    
+                    //ubah icon mata terbuka menjadi tertutup
+                    document.getElementById('mybutton2').innerHTML = `<svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-eye-slash-fill" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                                                    <path d="M10.79 12.912l-1.614-1.615a3.5 3.5 0 0 1-4.474-4.474l-2.06-2.06C.938 6.278 0 8 0 8s3 5.5 8 5.5a7.029 7.029 0 0 0 2.79-.588zM5.21 3.088A7.028 7.028 0 0 1 8 2.5c5 0 8 5.5 8 5.5s-.939 1.721-2.641 3.238l-2.062-2.062a3.5 3.5 0 0 0-4.474-4.474L5.21 3.089z"/>
+                                                                    <path d="M5.525 7.646a2.5 2.5 0 0 0 2.829 2.829l-2.83-2.829zm4.95.708l-2.829-2.83a2.5 2.5 0 0 1 2.829 2.829z"/>
+                                                                    <path fill-rule="evenodd" d="M13.646 14.354l-12-12 .708-.708 12 12-.708.708z"/>
+                                                                    </svg>`;
+                }
+                else {
+    
+                    //ubah form input password menjadi text
+                    document.getElementById('ulang_password_baru').type = 'password';
+    
+                    //ubah icon mata terbuka menjadi tertutup
+                    document.getElementById('mybutton2').innerHTML = `<svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-eye-fill" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                                                    <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/>
+                                                                    <path fill-rule="evenodd" d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/>
+                                                                    </svg>`;
+                }
+            }
+        </script>
+

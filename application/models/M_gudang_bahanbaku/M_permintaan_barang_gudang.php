@@ -22,10 +22,10 @@ class M_permintaan_barang_gudang extends CI_Model
     public function data_permintaan_barang($no_transfer_slip)
     {
         $sql = "
-            SELECT a.*,c.nama_barang,c.satuan,d.nama_supplier,b.mfg,b.exp FROM tb_permintaan_barang a
-            LEFT JOIN tb_barang_masuk b ON a.id_barang_masuk = b.id_barang_masuk
-            LEFT JOIN tb_barang c ON a.id_barang = c.id_barang
-            LEFT JOIN tb_supplier d ON a.id_supplier = d.id_supplier
+            SELECT a.*,c.nama_barang,c.satuan,d.nama_supplier,b.mfg,b.exp FROM tb_gbb_permintaan_barang a
+            LEFT JOIN tb_gbb_barang_masuk b ON a.id_barang_masuk = b.id_barang_masuk
+            LEFT JOIN tb_prc_barang c ON a.id_barang = c.id_barang
+            LEFT JOIN tb_prc_supplier d ON a.id_supplier = d.id_supplier
             LEFT JOIN tb_transfer_slip e ON a.no_transfer_slip = e.no_transfer_slip
             WHERE a.no_transfer_slip = '$no_transfer_slip' AND a.is_deleted = 0 AND e.is_deleted = 0 ORDER BY a.no_batch ASC";
         return $this->db->query($sql);
@@ -56,7 +56,7 @@ class M_permintaan_barang_gudang extends CI_Model
     {
         $id_user = $this->id_user();
         $sql = "
-        INSERT INTO `tb_permintaan_barang`(`id_barang_masuk`,`id_barang`,`id_supplier`,`no_batch`, `no_transfer_slip`,`tgl`,`qty`, `created_at`, `created_by`, `updated_at`, `updated_by`, `is_deleted`)
+        INSERT INTO `tb_gbb_permintaan_barang`(`id_barang_masuk`,`id_barang`,`id_supplier`,`no_batch`, `no_transfer_slip`,`tgl`,`qty`, `created_at`, `created_by`, `updated_at`, `updated_by`, `is_deleted`)
         VALUES ('$data[id_barang_masuk]','$data[id_barang]','$data[id_supplier]','$data[no_batch]','$data[no_transfer_slip]','$data[tgl]','$data[qty]',NOW(),'$id_user','0000-00-00 00:00:00','','0')
         ";
         return $this->db->query($sql);
@@ -85,7 +85,7 @@ class M_permintaan_barang_gudang extends CI_Model
             'is_deleted' => '0'
         );
 
-        $this->db->insert('tb_melting_masuk', $post_data);
+        $this->db->insert('tb_mlt_melting_masuk', $post_data);
         return $this->db->insert_id();
         // return $this->db->query($sql);
     }
@@ -114,7 +114,7 @@ class M_permintaan_barang_gudang extends CI_Model
             'is_deleted' => '0'
         );
 
-        $this->db->insert('tb_barang_keluar', $post_data);
+        $this->db->insert('tb_gbb_barang_keluar', $post_data);
         return $this->db->insert_id();
         // return $this->db->query($sql);
     }
@@ -122,7 +122,7 @@ class M_permintaan_barang_gudang extends CI_Model
     public function disetujui($no_transfer_slip, $tgl_rilis)
     {
         $sql = "
-        UPDATE `tb_permintaan_barang`
+        UPDATE `tb_gbb_permintaan_barang`
         SET `tgl_setuju`='$tgl_rilis'
         WHERE `no_transfer_slip`='$no_transfer_slip';
         ";
@@ -132,7 +132,7 @@ class M_permintaan_barang_gudang extends CI_Model
     public function ditolak($no_transfer_slip, $tgl_reject)
     {
         $sql = "
-        UPDATE `tb_permintaan_barang`
+        UPDATE `tb_gbb_permintaan_barang`
         SET `tgl_tdksetuju`='$tgl_reject'
         WHERE `no_transfer_slip`='$no_transfer_slip';
         ";
@@ -153,7 +153,7 @@ class M_permintaan_barang_gudang extends CI_Model
     {
         $id_user = $this->id_user();
         $sql = "
-            UPDATE `tb_barang_masuk` 
+            UPDATE `tb_gbb_barang_masuk` 
             SET `no_batch`='$data[no_batch]',`tgl`='$data[tgl]',`id_barang`='$data[id_barang]',`id_supplier`='$data[id_supplier]',`qty`='$data[qty]',`updated_at` = NOW(),`updated_by`='$id_user' 
             WHERE `id_barang_masuk`='$data[id_barang_masuk]'
         ";
@@ -180,7 +180,7 @@ class M_permintaan_barang_gudang extends CI_Model
             WHERE `no_transfer_slip`='$data[no_transfer_slip]'
         ";
         $sql = "
-           DELETE FROM `tb_permintaan_barang`
+           DELETE FROM `tb_gbb_permintaan_barang`
             WHERE `no_transfer_slip`='$data[no_transfer_slip]'
         ";
         $this->db->query($sql);
@@ -190,14 +190,14 @@ class M_permintaan_barang_gudang extends CI_Model
     public function jml_permintaan_barang($id_barang)
     {
         $sql = "
-            SELECT sum(qty) tot_permintaan_barang FROM `tb_permintaan_barang` WHERE id_barang='$id_barang' AND is_deleted = 0";
+            SELECT sum(qty) tot_permintaan_barang FROM `tb_gbb_permintaan_barang` WHERE id_barang='$id_barang' AND is_deleted = 0";
         return $this->db->query($sql);
     }
     public function jml_permintaan_barang2($data)
     {
         $sql = "
-            SELECT sum(a.qty) tot_permintaan_barang FROM `tb_permintaan_barang` a 
-            LEFT JOIN tb_barang_masuk b ON a.id_barang_masuk = b.id_barang_masuk 
+            SELECT sum(a.qty) tot_permintaan_barang FROM `tb_gbb_permintaan_barang` a 
+            LEFT JOIN tb_gbb_barang_masuk b ON a.id_barang_masuk = b.id_barang_masuk 
             WHERE b.id_barang ='$data[id_barang]' AND a.is_deleted = 0";
         return $this->db->query($sql);
     }

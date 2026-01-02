@@ -16,10 +16,10 @@ class M_penimbangan extends CI_Model
         // $kode_user = $this->kode_user();
         // LEFT JOIN tb_melting_masuk c ON a.id_barang = c.id_barang
         $sql = "
-        SELECT a.*,b.no_transfer_slip,c.nama_barang,d.nama_alat FROM tb_penimbangan a
-        LEFT JOIN tb_melting_masuk b ON a.id_mm = b.id_mm
-        LEFT JOIN tb_barang c ON b.id_barang = c.id_barang
-        LEFT JOIN tb_alat_kalibrasi d ON a.id_kalibrasi = d.id_kalibrasi
+        SELECT a.*,b.no_transfer_slip,c.nama_barang,d.nama_alat FROM tb_mlt_penimbangan a
+        LEFT JOIN tb_mlt_melting_masuk b ON a.id_mm = b.id_mm
+        LEFT JOIN tb_prc_barang c ON b.id_barang = c.id_barang
+        LEFT JOIN tb_lab_alat_kalibrasi d ON a.id_kalibrasi = d.id_kalibrasi
         WHERE a.is_deleted = 0 ORDER BY a.tgl_timbang ASC";
 
         return $this->db->query($sql);

@@ -497,18 +497,18 @@
       });
     })
 
-    $("#no_batch").keyup(function() {
-      var no_batch = $("#no_batch").val();
+    $("#kode_prc_po_supplier").keyup(function() {
+      var no_batch = $("#kode_prc_po_supplier").val();
       jQuery.ajax({
-        url: "<?= base_url() ?>barang_masuk/cek_no_batch",
+        url: "<?= base_url() ?>gudang_bahanbaku/barang_masuk/cek_kode_prc_po_supplier",
         dataType: 'text',
         type: "post",
         data: {
-          no_batch: no_batch
+          kode_prc_po_supplier: kode_prc_po_supplier
         },
         success: function(response) {
           if (response == "true") {
-            $("#no_batch").addClass("is-invalid");
+            $("#kode_prc_po_supplier").addClass("is-invalid");
             $("#simpan").attr("disabled", "disabled");
           } else {
             $("#no_batch").removeClass("is-invalid");
@@ -996,46 +996,7 @@
 
   $(document).ready(function() {
     $('#edit').on('show.bs.modal', function(event) {
-      // var id_barang_masuk = $(event.relatedTarget).data('id_barang_masuk')
-      // jQuery.ajax({
-      //   url: `<?= base_url() ?>barang_masuk/getOne/${id_barang_masuk}`,
-      //   type: "get",
-      //   success: function(response) {
-      //     const edit = JSON.parse(response).detail
-      //     const detail = JSON.parse(response).detail
-      //     let tgl = detail.tgl.split('-');
-      //     tgl = `${tgl[2]}/${tgl[1]}/${tgl[0]}`;
-      //     let exp = detail.exp.split('-');
-      //     exp = `${exp[2]}/${exp[1]}/${exp[0]}`;
-      //     let mfg = detail.mfg.split('-');
-      //     mfg = `${mfg[2]}/${mfg[1]}/${mfg[0]}`;
-      //     $('#edit').find('#e_id_barang').val(edit.id_barang)
-      //     $('#edit').find('#e_id_barang_masuk').val(edit.id_barang_masuk)
-      //     $('#edit').find('#e_no_surat_jalan').val(edit.no_surat_jalan)
-      //     $('#edit').find('#e_no_batch').val(edit.no_batch)
-      //     $('#edit').find('#e_tgl').val(tgl)
-      //     $('#edit').find('#e_nama_barang').val(edit.id_barang)
-      //     $('#edit').find('#e_nama_barang').trigger("chosen:updated");
-      //     $('#edit').find('#e_nama_supplier').val(edit.nama_supplier);
-      //     $('#edit').find('#e_nama_supplier').trigger("chosen:updated");
-      //     $('#edit').find('#e_op_gudang').val(edit.op_gudang)
-      //     $('#edit').find('#e_dok_pendukung').val(edit.dok_pendukung)
-      //     $('#edit').find('#e_jenis_kemasan').val(edit.jenis_kemasan)
-      //     $('#edit').find('#e_jenis_kemasan').trigger("chosen:updated");
-      //     $('#edit').find('#e_jml_kemasan').val(edit.jml_kemasan)
-      //     $('#edit').find('#e_diterima_kemasan').val(edit.jml_kemasan)
-      //     $('#edit').find('#e_ditolak_kemasan').val(edit.ditolak_kemasan)
-      //     $('#edit').find('#e_tutup').val(edit.tutup)
-      //     $('#edit').find('#e_wadah').val(edit.wadah)
-      //     $('#edit').find('#e_label').val(edit.label)
-      //     $('#edit').find('#e_qty').val(edit.qty)
-      //     $('#edit').find('#e_qty_pack').val(edit.qty_pack)
-      //     $('#edit').find('#e_diterima_bahan').val(edit.qty)
-      //     $('#edit').find('#e_ditolak_bahan').val(edit.ditolak_qty)
-      //     $('#edit').find('#e_exp').val(exp)
-      //     $('#edit').find('#e_mfg').val(mfg)
-      //   }
-      // });
+
 
       var id_barang = $(event.relatedTarget).data('id_barang')
       var id_barang_masuk = $(event.relatedTarget).data('id_barang_masuk')

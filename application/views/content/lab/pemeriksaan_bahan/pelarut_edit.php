@@ -18,13 +18,13 @@
                             No Batch
                         </td>
                         <td class="px-3">
-                            <input type="text" class="form-control form-control-sm" id="v-no_batch" name="no_batch" placeholder="No Batch" maxlength="20" readonly>
+                            <input type="text" class="form-control form-control-sm" id="e_no_batch" name="no_batch" placeholder="No Batch" maxlength="20" readonly>
                         </td>
                         <td class="px-1 py-2">
                             Tanggal Masuk
                         </td>
                         <td class="px-4">
-                            <input type="text" class="form-control form-control-sm" id="v-tgl" name="tgl" placeholder="Tanggal Masuk" maxlength="20" readonly>
+                            <input type="text" class="form-control form-control-sm" id="e_tgl" name="tgl" placeholder="Tanggal Masuk" maxlength="20" readonly>
                         </td>
                     </tr>
                     <tr>
@@ -32,13 +32,13 @@
                             No. Po
                         </td>
                         <td class="px-3">
-                            <input type="text" class="form-control form-control-sm" id="v-no_surat_jalan" name="no_surat_jalan" placeholder="No. Po" maxlength="20" readonly>
+                            <input type="text" class="form-control form-control-sm" id="e_no_surat_jalan" name="no_surat_jalan" placeholder="No. Po" maxlength="20" readonly>
                         </td>
                         <td class="px-1 py-2">
                             Dokumen Pendukung
                         </td>
                         <td class="px-4">
-                            <input type="text" class="form-control form-control-sm" id="v-dok_pendukung" name="dok_pendukung" placeholder="Dokumen Pendukung" maxlength="20" readonly>
+                            <input type="text" class="form-control form-control-sm" id="e_dok_pendukung" name="dok_pendukung" placeholder="Dokumen Pendukung" maxlength="20" readonly>
                         </td>
                     </tr>
                     <tr>
@@ -46,13 +46,13 @@
                             Nama Barang
                         </td>
                         <td class="px-3">
-                            <input type="text" class="form-control form-control-sm" id="v-nama_barang" name="nama_barang" placeholder="Nama Barang" maxlength="20" readonly>
+                            <input type="text" class="form-control form-control-sm" id="e_nama_barang" name="nama_barang" placeholder="Nama Barang" maxlength="20" readonly>
                         </td>
                         <td class="px-1 py-2">
                             Operator Penerima
                         </td>
                         <td class="px-4">
-                            <input type="text" class="form-control form-control-sm" id="v-op_gudang" name="op_gudang" placeholder="Nama Operator" maxlength="20" readonly>
+                            <input type="text" class="form-control form-control-sm" id="e_op_gudang" name="op_gudang" placeholder="Nama Operator" maxlength="20" readonly>
                         </td>
                     </tr>
                     <tr>
@@ -60,13 +60,13 @@
                             Nama Supllier
                         </td>
                         <td class="px-3">
-                            <input type="text" class="form-control form-control-sm" id="v-nama_supplier" name="nama_supplier" placeholder="Nama Supllier" maxlength="20" readonly>
+                            <input type="text" class="form-control form-control-sm" id="e_nama_supplier" name="nama_supplier" placeholder="Nama Supllier" maxlength="20" readonly>
                         </td>
                         <td class="px-1 py-2">
                             Jenis Kemasan
                         </td>
                         <td class="px-4">
-                            <input type="text" class="form-control form-control-sm" id="v-jenis_kemasan" name="jenis_kemasan" placeholder="Jenis Kemasan" maxlength="20" readonly>
+                            <input type="text" class="form-control form-control-sm" id="e_jenis_kemasan" name="jenis_kemasan" placeholder="Jenis Kemasan" maxlength="20" readonly>
                         </td>
                     </tr>
                     <tr>
@@ -74,13 +74,13 @@
                             Jumlah Bahan <br> (Di Terima)
                         </td>
                         <td class="px-3">
-                            <input type="text" class="form-control form-control-sm" id="v-qty" name="qty" placeholder="Jumlah Bahan (Di Terima)" maxlength="20" readonly>
+                            <input type="text" class="form-control form-control-sm" id="e_qty" name="qty" placeholder="Jumlah Bahan (Di Terima)" maxlength="20" readonly>
                         </td>
                         <td class="px-1 py-2">
                             Jumlah Bahan <br> (Di Tolak)
                         </td>
                         <td class="px-4">
-                            <input type="text" class="form-control form-control-sm" id="v-ditolak_qty" name="ditolak_qty" placeholder="Jumlah Bahan (Di Tolak)" maxlength="20" readonly>
+                            <input type="text" class="form-control form-control-sm" id="e_ditolak_qty" name="ditolak_qty" placeholder="Jumlah Bahan (Di Tolak)" maxlength="20" readonly>
                         </td>
                     </tr>
                     <tr>
@@ -88,13 +88,13 @@
                             Jumlah Kemasan <br> (Di Terima)
                         </td>
                         <td class="px-3">
-                            <input type="text" class="form-control form-control-sm" id="v-jml_kemasan" name="jml_kemasan" placeholder="Jumlah Kemasan (Di Terima)" maxlength="20" readonly>
+                            <input type="text" class="form-control form-control-sm" id="e_jml_kemasan" name="jml_kemasan" placeholder="Jumlah Kemasan (Di Terima)" maxlength="20" readonly>
                         </td>
                         <td class="px-1 py-2">
                             Jumlah Kemasan <br> (Di Tolak)
                         </td>
                         <td class="px-4">
-                            <input type="text" class="form-control form-control-sm" id="v-ditolak_kemasan" name="ditolak_kemasan" placeholder="Jumlah Kemasan (Di Tolak)" maxlength="20" readonly>
+                            <input type="text" class="form-control form-control-sm" id="e_ditolak_kemasan" name="ditolak_kemasan" placeholder="Jumlah Kemasan (Di Tolak)" maxlength="20" readonly>
                         </td>
                     </tr>
                     <tr>
@@ -102,13 +102,13 @@
                             Mfg. date
                         </td>
                         <td class="px-3">
-                            <input type="text" class="form-control form-control-sm" id="v-mfg" name="mfg" placeholder="Mfg. date" maxlength="20" readonly>
+                            <input type="text" class="form-control form-control-sm" id="e_mfg" name="mfg" placeholder="Mfg. date" maxlength="20" readonly>
                         </td>
                         <td class="px-1 py-2">
                             Expired
                         </td>
                         <td class="px-4">
-                            <input type="text" class="form-control form-control-sm" id="v-exp" name="exp" placeholder="Expire" maxlength="20" readonly>
+                            <input type="text" class="form-control form-control-sm" id="e_exp" name="exp" placeholder="Expire" maxlength="20" readonly>
                         </td>
                     </tr>
                 </table>
@@ -122,19 +122,19 @@
                                         Tutup
                                     </td>
                                     <td class="px-3">
-                                        <input type="text" class="form-control form-control-sm" id="v-tutup" name="tutup" placeholder="Tutup" size="15" maxlength="20" readonly>
+                                        <input type="text" class="form-control form-control-sm" id="e_tutup" name="tutup" placeholder="Tutup" size="15" maxlength="20" readonly>
                                     </td>
                                     <td class="px-2 py-2">
                                         Wadah
                                     </td>
                                     <td class="px-3">
-                                        <input type="text" class="form-control form-control-sm" id="v-wadah" name="wadah" placeholder="Wadah" size="15" maxlength="20" readonly>
+                                        <input type="text" class="form-control form-control-sm" id="e_wadah" name="wadah" placeholder="Wadah" size="15" maxlength="20" readonly>
                                     </td>
                                     <td class="px-2 py-2">
                                         Label
                                     </td>
                                     <td class="px-3">
-                                        <input type="text" class="form-control form-control-sm" id="v-label" name="label" placeholder="Label" size="15" maxlength="20" readonly>
+                                        <input type="text" class="form-control form-control-sm" id="e_label" name="label" placeholder="Label" size="15" maxlength="20" readonly>
                                     </td>
                                 </tr>
                             </table>
@@ -146,38 +146,15 @@
                 <center><label for="pemeriksaan" class="font-weight-bold">Hasil Pengujian</label></center>
 
                     <div class="row">
-                        <div class="col-md-4">
-                            <div class="form-group">
-                                <label for="no_batch">No Batch</label>
-                                <input type="text" class="form-control" id="e_no_batch" name="no_batch" placeholder="No Batch" maxlength="20" >
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="form-group">
-                                <label for="nama_barang">Nama Barang</label>
-                                <input type="text" class="form-control" id="e_nama_barang" name="nama_barang" >
-                                <input type="hidden" class="form-control" id="e_id_barang" name="id_barang" readonly>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="form-group">
-                                <label for="nama_supplier">Nama Supllier</label>
-                                <input type="text" class="form-control" id="e_nama_supplier" name="nama_supplier" >
-                                <input type="hidden" class="form-control" id="e_id_supplier" name="id_supplier" readonly>
-                            </div>
-                        </div>
+                        
+                        
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label for="penguji" class="mt-4">Penguji</label><br>
                                 <input type="text" class="form-control" id="e_penguji" name="penguji" placeholder="Nama Operator" readonly>
                             </div>
                         </div>
-                        <div class="col-md-4">
-                            <div class="form-group">
-                                <label for="no_surat_jalan" class="mt-4">No. Po</label>
-                                <input type="text" class="form-control" id="e_no_surat_jalan" name="no_surat_jalan" placeholder="No. Po" >
-                            </div>
-                        </div>
+                        
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label for="tgl" class="mt-4">Tanggal Pengujian</label><br>
@@ -186,8 +163,10 @@
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
+                                <div class="mt-3">
                                 <label for="no_analis" class="mt-2">No. Analisa</label><br>
                                 <input type="text" class="form-control text-uppercase" id="e_no_analis" name="no_analis" placeholder="No. Analisa" autocomplete="off" required>
+                                </div>
                             </div>
                         </div>
                         <div class="col-md-4">
@@ -212,8 +191,10 @@
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
+                                <div class="mt-2">
                                 <label for="berat_jenis">Berat Jenis</label>
                                 <input type="text" class="form-control text-uppercase" id="e_berat_jenis" name="berat_jenis" autocomplete="off" placeholder="Berat Jenis" required>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -228,7 +209,7 @@
 </div>
 
 <!-- Script Modal Detail -->
-<script type="text/javascript">
+<!-- <script type="text/javascript">
     $(document).ready(function() {
         $('#edit_ujipel').on('show.bs.modal', function(event) {
             var id_barang = $(event.relatedTarget).data('id_barang')
@@ -257,36 +238,36 @@
             var aroma = $(event.relatedTarget).data('aroma')
             var berat_jenis = $(event.relatedTarget).data('berat_jenis')
 
-            $(this).find('#v-id_barang').val(id_barang)
-            $(this).find('#v-id_pb').val(id_pb)
-            $(this).find('#v-no_batch').val(no_batch)
-            $(this).find('#v-nama_barang').val(nama_barang)
-            $(this).find('#v-nama_supplier').val(nama_supplier)
-            $(this).find('#v-no_surat_jalan').val(no_surat_jalan)
-            $(this).find('#v-op_gudang').val(op_gudang)
-            $(this).find('#v-dok_pendukung').val(dok_pendukung)
-            $(this).find('#v-tgl').val(tgl)
-            $(this).find('#v-jml_kemasan').val(jml_kemasan)
-            $(this).find('#v-ditolak_kemasan').val(ditolak_kemasan)
-            $(this).find('#v-jenis_kemasan').val(jenis_kemasan)
-            $(this).find('#v-qty').val(qty)
-            $(this).find('#v-ditolak_qty').val(ditolak_qty)
-            $(this).find('#v-mfg').val(mfg)
-            $(this).find('#v-exp').val(exp)
-            $(this).find('#v-tutup').val(tutup)
-            $(this).find('#v-wadah').val(wadah)
-            $(this).find('#v-label').val(label)
-            $(this).find('#v-tgl_uji').val(tgl_uji)
-            $(this).find('#v-penguji').val(penguji)
-            $(this).find('#v-no_analis').val(no_analis)
-            $(this).find('#v-pemerian').val(pemerian)
-            $(this).find('#v-aroma').val(aroma)
-            $(this).find('#v-berat_jenis').val(berat_jenis)
+            $(this).find('#e_id_barang').val(id_barang)
+            $(this).find('#e_id_pb').val(id_pb)
+            $(this).find('#e_no_batch').val(no_batch)
+            $(this).find('#e_nama_barang').val(nama_barang)
+            $(this).find('#e_nama_supplier').val(nama_supplier)
+            $(this).find('#e_no_surat_jalan').val(no_surat_jalan)
+            $(this).find('#e_op_gudang').val(op_gudang)
+            $(this).find('#e_dok_pendukung').val(dok_pendukung)
+            $(this).find('#e_tgl').val(tgl)
+            $(this).find('#e_jml_kemasan').val(jml_kemasan)
+            $(this).find('#e_ditolak_kemasan').val(ditolak_kemasan)
+            $(this).find('#e_jenis_kemasan').val(jenis_kemasan)
+            $(this).find('#e_qty').val(qty)
+            $(this).find('#e_ditolak_qty').val(ditolak_qty)
+            $(this).find('#e_mfg').val(mfg)
+            $(this).find('#e_exp').val(exp)
+            $(this).find('#e_tutup').val(tutup)
+            $(this).find('#e_wadah').val(wadah)
+            $(this).find('#e_label').val(label)
+            $(this).find('#e_tgl_uji').val(tgl_uji)
+            $(this).find('#e_penguji').val(penguji)
+            $(this).find('#e_no_analis').val(no_analis)
+            $(this).find('#e_pemerian').val(pemerian)
+            $(this).find('#e_aroma').val(aroma)
+            $(this).find('#e_berat_jenis').val(berat_jenis)
 
         })
 
     })
-</script>
+</script> -->
 
 <!-- Script Uji Pelarut -->
 <script type="text/javascript">
@@ -323,6 +304,8 @@
             var no_batch = $(event.relatedTarget).data('no_batch')
             var tgl_uji = $(event.relatedTarget).data('tgl_uji')
             var no_analis = $(event.relatedTarget).data('no_analis')
+            var ditolak_qty = $(event.relatedTarget).data('ditolak_qty')
+            var ditolak_kemasan = $(event.relatedTarget).data('ditolak_kemasan')
             var penguji = $(event.relatedTarget).data('penguji')
             var pemerian = $(event.relatedTarget).data('pemerian')
             var aroma = $(event.relatedTarget).data('aroma')
@@ -349,6 +332,9 @@
             $(this).find('#e_no_batch').val(no_batch)
             $(this).find('#e_tgl_uji').val(tgl_uji)
             $(this).find('#e_no_analis').val(no_analis)
+            $(this).find('#e_ditolak_qty').val(ditolak_qty)
+            $(this).find('#e_ditolak_kemasan').val(ditolak_kemasan)
+            $(this).find('#e_jenis_kemasan').val(jenis_kemasan)
             $(this).find('#e_penguji').val(penguji)
             $(this).find('#e_pemerian').val(pemerian)
             $(this).find('#e_pemerian').trigger("chosen:updated")

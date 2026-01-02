@@ -67,7 +67,8 @@
                               <td><?= $k['status'] ?></td>
                               <td class="text-center">
                                 <div class="btn-group" role="group" aria-label="Basic example">
-                                  <button type="button" class="btn btn-info btn-square btn-sm" data-toggle="modal" data-target="#view" data-no_transfer_slip="<?= $k['no_transfer_slip'] ?>" data-l-no_transfer_slip="<?= urlencode($k['no_transfer_slip']) ?>" data-tgl="<?= $tgl ?>" data-nama_operator="<?= $k['nama_operator'] ?>">
+                                  <button type="button" class="btn btn-info btn-square btn-sm" data-toggle="modal" data-target="#view" 
+                                  data-no_transfer_slip="<?= $k['no_transfer_slip'] ?>" data-l-no_transfer_slip="<?= urlencode($k['no_transfer_slip']) ?>" data-tgl="<?= $tgl ?>" data-nama_operator="<?= $k['nama_operator'] ?>">
                                     <i class="feather icon-eye"></i>Detail
                                   </button>
                                 </div>
@@ -226,7 +227,7 @@
     $("#no_transfer_slip").keyup(function() {
       var no_transfer_slip = $("#no_transfer_slip").val();
       jQuery.ajax({
-        url: "<?= base_url() ?>melting/permintaan_barang_melting/cek_transfer_slip",
+        url: "<?= base_url() ?>melting/permintaan_barang_melting/d_transfer_slip",
         dataType: 'text',
         type: "post",
         data: {

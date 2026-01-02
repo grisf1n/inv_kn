@@ -8,7 +8,7 @@ class Penimbangan extends CI_Controller
 	{
 		parent::__construct();
 		// check_not_login();
-		$this->load->model('M_lab/M_penimbangan');
+		$this->load->model('M_melting/M_penimbangan');
 		$this->load->model('M_marketing/M_print_schedule');
 		$this->load->model('M_melting/M_barang_masuk_melting');
 		$this->load->model('M_lab/M_alat_kalibrasi');

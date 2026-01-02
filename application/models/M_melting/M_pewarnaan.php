@@ -15,7 +15,7 @@ class M_pewarnaan extends CI_Model
     {
         // $kode_user = $this->kode_user();
         $sql = "
-        SELECT * FROM tb_pewarnaan
+        SELECT * FROM tb_mlt_pewarnaan
         ";
 
         return $this->db->query($sql);
@@ -25,7 +25,7 @@ class M_pewarnaan extends CI_Model
     {
         $id_user = $this->id_user();
         $sql = "
-        INSERT INTO `tb_pewarnaan`(`no_cr`, `batch_kapsul`, `stock_mesin`, `kode_warna`,`juml_gel`,`no_bg`,`recyc`,`juml_ex_gw`,`batch_ex_gw`, `berat_recyc`,`batch_recyc`,`jam_pewar`,`visc`,`juml_akhir`,`no_trans`, `nama_operator`, `created_at`, `created_by`, `updated_at`, `updated_by`, `is_deleted`)
+        INSERT INTO `tb_mlt_pewarnaan`(`no_cr`, `batch_kapsul`, `stock_mesin`, `kode_warna`,`juml_gel`,`no_bg`,`recyc`,`juml_ex_gw`,`batch_ex_gw`, `berat_recyc`,`batch_recyc`,`jam_pewar`,`visc`,`juml_akhir`,`no_trans`, `nama_operator`, `created_at`, `created_by`, `updated_at`, `updated_by`, `is_deleted`)
         VALUES ('$data[no_cr]','$data[batch_kapsul]','$data[stock_mesin]','$data[kode_warna]','$data[juml_gel]','$data[no_bg]','$data[recyc]','$data[juml_ex_gw]','$data[batch_ex_gw]','$data[berat_recyc]','$data[batch_recyc]','$data[jam_pewar]','$data[visc]','$data[juml_akhir]','$data[no_trans]','$data[nama_operator]','NOW()','$id_user','0000-00-00 00:00:00','$id_user','0')
         ";
 
@@ -35,7 +35,7 @@ class M_pewarnaan extends CI_Model
     {
         $id_user = $this->id_user();
         $sql = "
-            UPDATE `tb_pewarnaan` 
+            UPDATE `tb_mlt_pewarnaan` 
             SET `no_cr`='$data[no_cr]',
                 `batch_kapsul`='$data[batch_kapsul]',
                 `stock_mesin`='$data[stock_mesin]',
@@ -69,7 +69,7 @@ class M_pewarnaan extends CI_Model
         //WHERE `id_barang`='$data[id_barang]'
         //";
         $sql = "
-        DELETE FROM `tb_pewarnaan`
+        DELETE FROM `tb_mlt_pewarnaan`
          WHERE `id_pewarna`='$data[id_pewarna]'
         ";
         return $this->db->query($sql);

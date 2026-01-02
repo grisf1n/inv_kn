@@ -106,9 +106,9 @@ class Users extends CI_Controller
             if ($row['c'] > 0) {
                 $d = $this->M_users->ganti_password($data);
                 if ($d) {
-                    header('location:' . base_url('users/users') . '?alert=success&msg=Selamat anda berhasil update password');
+                    header('location:' . base_url() . '?alert=success&msg=Selamat anda berhasil update password');
                 } else {
-                    header('location:' . base_url('users/users') . '?alert=danger&msg=Selamat anda gagal update password');
+                    header('location:' . base_url() . '?alert=danger&msg=Selamat anda gagal update password');
                 }
             } else {
                 header('location:' . base_url() . '?alert=warning&msg=Password lama salah');

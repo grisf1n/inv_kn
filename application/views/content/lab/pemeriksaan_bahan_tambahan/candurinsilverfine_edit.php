@@ -147,36 +147,14 @@
                 <center><label for="pemeriksaan" class="font-weight-bold mt-1">Hasil Pengujian</label></center>
                 <div class="modal-body">
                     <div class="row">
-                        <div class="col-md-4">
-                            <div class="form-group">
-                                <label for="no_batch">No Batch</label>
-                                <input type="text" class="form-control" id="e_no_batch" name="no_batch" placeholder="No Batch" maxlength="20" >
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="form-group">
-                                <label for="nama_barang">Nama Barang</label>
-                                <input type="text" class="form-control" id="e_nama_barang" name="nama_barang" placeholder="Nama Barang" >
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="form-group">
-                                <label for="nama_supplier">Nama Supllier</label>
-                                <input type="text" class="form-control" id="e_nama_supplier" name="nama_supplier" >
-                            </div>
-                        </div>
+                        
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label for="nama_operator" class="mt-2">Penguji</label><br>
                                 <input type="text" class="form-control" id="nama_operator" name="nama_operator" value="<?= $this->session->userdata('nama_operator') ?>" placeholder="Nama Operator" readonly>
                             </div>
                         </div>
-                        <div class="col-md-4">
-                            <div class="form-group">
-                                <label for="no_surat_jalan" class="mt-2">No. Po</label>
-                                <input type="text" class="form-control" id="e_no_surat_jalan" name="no_surat_jalan" placeholder="No. Po" >
-                            </div>
-                        </div>
+                        
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label for="tgl" class="mt-2">Tanggal Pengujian</label><br>
@@ -232,7 +210,7 @@
     </div>
 </div>
 
-<script type="text/javascript">
+<!-- <script type="text/javascript">
     $(document).ready(function() {
         $('#edit_ujicsf').on('show.bs.modal', function(event) {
             var id_barang = $(event.relatedTarget).data('id_barang')
@@ -291,7 +269,7 @@
         })
 
     })
-</script>
+</script> -->
 
 <!-- Script Uji Tinta Print -->
 <script type="text/javascript">
@@ -329,6 +307,8 @@
             var tgl = $(event.relatedTarget).data('tgl')
             var tgl_uji = $(event.relatedTarget).data('tgl_uji')
             var no_analis = $(event.relatedTarget).data('no_analis')
+            var ditolak_qty = $(event.relatedTarget).data('ditolak_qty')
+            var ditolak_kemasan = $(event.relatedTarget).data('ditolak_kemasan')
             var pemerian = $(event.relatedTarget).data('pemerian')
             var s_pengeringan = $(event.relatedTarget).data('s_pengeringan')
             var ph = $(event.relatedTarget).data('ph')
@@ -355,6 +335,8 @@
             $(this).find('#e_tgl').val(tgl)
             $(this).find('#e_tgl_uji').val(tgl_uji)
             $(this).find('#e_no_analis').val(no_analis)
+            $(this).find('#e_ditolak_qty').val(ditolak_qty)
+            $(this).find('#e_ditolak_kemasan').val(ditolak_kemasan)
             $(this).find('#e_pemerian').val(pemerian)
             $(this).find('#e_pemerian').trigger("chosen:updated")
             $(this).find('#e_s_pengeringan').val(s_pengeringan)

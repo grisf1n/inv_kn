@@ -42,7 +42,6 @@
                         <thead>
                           <tr>
                             <th>#</th>
-                            <th>Kode</th>
                             <th>Nama</th>
                             <th class="text-center">Masuk</th>
                             <th class="text-center">Keluar</th>
@@ -56,11 +55,10 @@
                           ?>
                             <tr>
                               <th scope="row"><?= $no++ ?></th>
-                              <td><?= $k['kode_barang'] ?></td>
-                              <td><?= $k['nama_barang'] ?></td>
-                              <td class="text-center"><?= $k['qty'] ?><?= $k['satuan'] ?></td>
-                              <td class="text-center"><?= $k['tot_permintaan_barang'] ?><?= $k['satuan'] ?></td>
-                              <td class="text-center"><?= $k['sisa'] ?><?= $k['satuan'] ?></td>
+                              <th scope="row"><?= $k['nama_barang'] ?></th>
+                              <th scope="row"></th>
+                              <th scope="row"></th>
+                              <th scope="row"></th>
                             </tr>
                           <?php
                           }

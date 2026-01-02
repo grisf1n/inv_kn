@@ -17,6 +17,7 @@ class Barang_masuk extends CI_Controller
         $this->load->model('M_lab/M_pemeriksaan_bahan');
 
     }
+
     private function convertDate($date)
     {
         return explode('/', $date)[2] . "-" . explode('/', $date)[1] . "-" . explode('/', $date)[0];

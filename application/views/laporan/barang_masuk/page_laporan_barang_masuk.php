@@ -120,6 +120,8 @@
       $no = 1;
       $jml = 0;
       foreach ($result as $k) {
+          $tgl =  explode('-', $k['tgl'])[2] . "/" . explode('-', $k['tgl'])[1] . "/" . explode('-', $k['tgl'])[0];
+          $exp =  explode('-', $k['exp'])[2] . "/" . explode('-', $k['exp'])[1] . "/" . explode('-', $k['exp'])[0];
         $jml += $k['qty'];
       ?>
         <tr>
@@ -139,7 +141,7 @@
     <tfoot>
       <tr>
         <th colspan="7" class="jdl_kol">Jumlah</th>
-        <th class="jdl_kol" style="text-align: right;"><?= $jml ?>&nbsp;<?= $k['satuan'] ?></th>
+        <th class="jdl_kol" style="text-align: right;"><?= number_format($jml, 0, ",", ".") ?>&nbsp;<?= $k['satuan'] ?></th>
       </tr>
     </tfoot>
   </table>

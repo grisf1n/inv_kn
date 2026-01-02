@@ -14,7 +14,7 @@
                                 <ul class="breadcrumb">
                                     <li class="breadcrumb-item"><a href="<?= base_url() ?>"><i class="feather icon-home"></i></a></li>
                                     <li class="breadcrumb-item"><a href="javascript:">Lab/QC</a></li>
-                                    <li class="breadcrumb-item"><a href="<?= base_url('lab/Hasil_pemeriksaan') ?>">Hasil Pemeriksaan</a></li>
+                                    <li class="breadcrumb-item"><a href="<?= base_url('lab/Hasil_pemeriksaan_lab/Hasil_pemeriksaan_tp') ?>">Hasil Pemeriksaan</a></li>
                                 </ul>
                             </div>
                         </div>

@@ -15,8 +15,8 @@ class M_batch extends CI_Model
     {
         // $kode_user = $this->kode_user();
         $sql = "
-        SELECT a.*,b.qty,b.stok FROM tb_barang a
-        LEFT JOIN tb_barang_masuk b ON a.id_barang = b.id_barang
+        SELECT a.*,b.qty,b.stok FROM tb_prc_barang a
+        LEFT JOIN tb_gbb_barang_masuk b ON a.id_barang = b.id_barang
         WHERE a.is_deleted = 0 ORDER BY a.created_at ASC";
 
         return $this->db->query($sql);
@@ -39,7 +39,7 @@ class M_batch extends CI_Model
     {
         $id_user = $this->id_user();
         $sql = "
-        INSERT INTO `tb_barang`(`kode_barang`, `nama_barang`, `nama_produsen`, `negara_produsen`,`satuan`,`jenis_bahan`,`jenis_gel`,`qty_pack`,`sertif_halal`, `no_seri`,`ed_sertif`,`penerbit_halal`, `created_at`, `created_by`, `updated_at`, `updated_by`, `is_deleted`) 
+        INSERT INTO `tb_prc_barang`(`kode_barang`, `nama_barang`, `nama_produsen`, `negara_produsen`,`satuan`,`jenis_bahan`,`jenis_gel`,`qty_pack`,`sertif_halal`, `no_seri`,`ed_sertif`,`penerbit_halal`, `created_at`, `created_by`, `updated_at`, `updated_by`, `is_deleted`) 
         VALUES ('$data[kode_barang]','$data[nama_barang]','$data[nama_produsen]','$data[negara_produsen]','$data[satuan]','$data[jenis_bahan]','$data[jenis_gel]','$data[qty_pack]','Ada','$data[no_seri]','$data[ed_sertif]','$data[penerbit_halal]',NOW(),'$id_user','0000-00-00 00:00:00','','0')
         ";
 

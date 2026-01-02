@@ -36,7 +36,7 @@ class M_laporan_kartu_stok extends CI_Model
             $where = "AND tgl <= '$data[tgl]'";
         }
         $sql = "
-            SELECT sum(qty) tot_barang_masuk FROM `tb_barang_masuk`
+            SELECT sum(qty) tot_barang_masuk FROM `tb_gbb_barang_masuk`
             WHERE id_barang = '$data[id_barang]' AND  is_deleted = 0 $where";
         return $this->db->query($sql);
     }
@@ -48,8 +48,8 @@ class M_laporan_kartu_stok extends CI_Model
             $where = "AND c.tgl <= '$data[tgl]'";
         }
         $sql = "
-            SELECT sum(a.qty) tot_barang_keluar FROM `tb_permintaan_barang` a 
-            LEFT JOIN tb_barang_masuk b ON a.id_barang_masuk = b.id_barang_masuk 
+            SELECT sum(a.qty) tot_barang_keluar FROM `tb_gbb_permintaan_barang` a 
+            LEFT JOIN tb_gbb_barang_masuk b ON a.id_barang_masuk = b.id_barang_masuk 
             LEFT JOIN tb_transfer_slip c ON c.no_transfer_slip = a.no_transfer_slip
             WHERE b.id_barang ='$data[id_barang]' AND a.is_deleted = 0 $where";
         return $this->db->query($sql);
@@ -62,7 +62,7 @@ class M_laporan_kartu_stok extends CI_Model
             $where = "AND tgl >= '$data[tgl1]' AND tgl <= '$data[tgl2]'";
         }
         $sql = "
-            SELECT sum(qty) tot_barang_masuk FROM `tb_barang_masuk`
+            SELECT sum(qty) tot_barang_masuk FROM `tb_gbb_barang_masuk`
             WHERE id_barang = '$data[id_barang]' AND  is_deleted = 0 $where";
         return $this->db->query($sql);
     }
@@ -74,8 +74,8 @@ class M_laporan_kartu_stok extends CI_Model
             $where = "AND c.tgl>='$data[tgl1]' AND c.tgl<='$data[tgl2]'";
         }
         $sql = "
-            SELECT sum(a.qty) tot_barang_keluar FROM `tb_permintaan_barang` a 
-            LEFT JOIN tb_barang_masuk b ON a.id_barang_masuk = b.id_barang_masuk 
+            SELECT sum(a.qty) tot_barang_keluar FROM `tb_gbb_permintaan_barang` a 
+            LEFT JOIN tb_gbb_barang_masuk b ON a.id_barang_masuk = b.id_barang_masuk 
             LEFT JOIN tb_transfer_slip c ON a.no_transfer_slip = c.no_transfer_slip
             WHERE b.id_barang ='$data[id_barang]' AND a.is_deleted = 0 $where";
         return $this->db->query($sql);

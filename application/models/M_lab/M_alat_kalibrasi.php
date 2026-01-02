@@ -17,7 +17,7 @@ class M_alat_kalibrasi extends CI_Model
     {
         // $kode_user = $this->kode_user();
         $sql = "
-        SELECT a.* FROM tb_alat_kalibrasi a
+        SELECT a.* FROM tb_lab_alat_kalibrasi a
         WHERE a.is_deleted = 0 ORDER BY a.tgl_kalibrasi ASC";
 
         return $this->db->query($sql);
@@ -27,7 +27,7 @@ class M_alat_kalibrasi extends CI_Model
     {
         $id_user = $this->id_user();
         $sql = "
-        INSERT INTO `tb_alat_kalibrasi`(`kode_alat`, `nama_alat`, `no_sertif`, `tgl_kalibrasi`,`ed_kalibrasi`, `created_at`, `created_by`, `updated_at`, `updated_by`, `is_deleted`) 
+        INSERT INTO `tb_lab_alat_kalibrasi`(`kode_alat`, `nama_alat`, `no_sertif`, `tgl_kalibrasi`,`ed_kalibrasi`, `created_at`, `created_by`, `updated_at`, `updated_by`, `is_deleted`) 
         VALUES ('$data[kode_alat]','$data[nama_alat]','$data[no_sertif]','$data[tgl_kalibrasi]','$data[ed_kalibrasi]',NOW(),'$id_user','0000-00-00 00:00:00','','0')
         ";
 
@@ -38,7 +38,7 @@ class M_alat_kalibrasi extends CI_Model
     {
         $id_user = $this->id_user();
         $sql = "
-            UPDATE `tb_alat_kalibrasi` 
+            UPDATE `tb_lab_alat_kalibrasi` 
             SET `kode_alat`='$data[kode_alat]',
                 `nama_alat`='$data[nama_alat]',
                 `no_sertif`='$data[no_sertif]',
@@ -54,7 +54,7 @@ class M_alat_kalibrasi extends CI_Model
     {
         $id_user = $this->id_user();
         $sql = "
-        DELETE FROM `tb_alat_kalibrasi`
+        DELETE FROM `tb_lab_alat_kalibrasi`
          WHERE `id_kalibrasi`='$data[id_kalibrasi]'
         ";
         return $this->db->query($sql);

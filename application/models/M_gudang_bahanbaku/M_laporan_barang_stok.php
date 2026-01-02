@@ -22,8 +22,8 @@ class M_laporan_barang_stok extends CI_Model
         }
 
         $sql = "
-        SELECT a.*,b.qty,b.stok FROM tb_barang a
-        LEFT JOIN tb_barang_masuk b ON a.id_barang = b.id_barang
+        SELECT a.*,b.qty,b.stok FROM tb_prc_barang a
+        LEFT JOIN tb_gbb_barang_masuk b ON a.id_barang = b.id_barang
             WHERE a.is_deleted = 0 $where ORDER BY a.created_at ASC";
 
         return $this->db->query($sql)->result_array();
@@ -36,7 +36,7 @@ class M_laporan_barang_stok extends CI_Model
             $where = "AND tgl <= '$data[tgl]'";
         }
         $sql = "
-            SELECT sum(qty) tot_barang_masuk FROM `tb_barang_masuk`
+            SELECT sum(qty) tot_barang_masuk FROM `tb_gbb_barang_masuk`
             WHERE id_barang = '$data[id_barang]' AND  is_deleted = 0 $where";
         return $this->db->query($sql);
     }
@@ -48,9 +48,9 @@ class M_laporan_barang_stok extends CI_Model
             $where = "AND c.tgl<='$data[tgl]'";
         }
         $sql = "
-            SELECT sum(a.qty) tot_barang_keluar FROM `tb_permintaan_barang` a 
+            SELECT sum(a.qty) tot_barang_keluar FROM `tb_gbb_permintaan_barang` a 
             LEFT JOIN tb_transfer_slip c ON c.no_transfer_slip = a.no_transfer_slip
-            LEFT JOIN tb_barang_masuk b ON a.no_batch = b.no_batch 
+            LEFT JOIN tb_gbb_barang_masuk b ON a.no_batch = b.no_batch 
             WHERE b.id_barang ='$data[id_barang]' AND a.is_deleted = 0 $where";
         return $this->db->query($sql);
     }

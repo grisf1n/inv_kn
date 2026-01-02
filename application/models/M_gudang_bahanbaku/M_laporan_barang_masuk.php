@@ -20,6 +20,8 @@ class M_laporan_barang_masuk extends CI_Model
             $tgl2 = explode("/", $tgl2);
             $tgl2 = "$tgl2[2]-$tgl2[1]-$tgl2[0]";
             $where[] = "AND a.tgl >= '$tgl' AND  a.tgl <= '$tgl2'";
+        } else if ($tgl ==null && $tgl2 ==null) {
+                $where[] = "";
         } else {
             return array();
         }
@@ -31,9 +33,9 @@ class M_laporan_barang_masuk extends CI_Model
         $where = implode(" ", $where);
 
         $sql = "
-            SELECT a.*,b.nama_supplier,c.nama_barang,c.satuan,c.qty_pack FROM tb_barang_masuk a
-            LEFT JOIN tb_supplier b ON a.id_supplier = b.id_supplier
-            LEFT JOIN tb_barang c ON a.id_barang = c.id_barang
+            SELECT a.*,b.nama_supplier,c.nama_barang,c.satuan,c.qty_pack FROM tb_gbb_barang_masuk a
+            LEFT JOIN tb_prc_supplier b ON a.id_supplier = b.id_supplier
+            LEFT JOIN tb_prc_barang c ON a.id_barang = c.id_barang
             WHERE a.is_deleted = 0 $where ORDER BY a.tgl ASC";
 
         return $this->db->query($sql)->result_array();
@@ -42,8 +44,8 @@ class M_laporan_barang_masuk extends CI_Model
     public function get_filter_brng()
     {
         $sql = "
-            SELECT a.*,b.nama_barang FROM tb_barang_masuk a
-            LEFT JOIN tb_barang b ON a.id_barang = b.id_barang
+            SELECT a.*,b.nama_barang FROM tb_gbb_barang_masuk a
+            LEFT JOIN tb_prc_barang b ON a.id_barang = b.id_barang
             WHERE a.is_deleted = 0 ORDER BY a.tgl ASC";
         return $this->db->query($sql);
     }
@@ -52,13 +54,13 @@ class M_laporan_barang_masuk extends CI_Model
     {
         // $kode_user = $this->kode_user();
         $sql = "
-            SELECT sum(qty) tot_barang_masuk FROM `tb_barang_masuk`
+            SELECT sum(qty) tot_barang_masuk FROM `tb_gbb_barang_masuk`
             WHERE id_barang = '$data[id_barang]' AND  is_deleted = 0";
         return $this->db->query($sql);
     }
     function multisave($id_barang_masuk, $category)
     {
-        $query = "insert into tb_barang_masuk values($id_barang_masuk,$category)";
+        $query = "insert into tb_gbb_barang_masuk values($id_barang_masuk,$category)";
         $this->db->query($query);
     }
 }

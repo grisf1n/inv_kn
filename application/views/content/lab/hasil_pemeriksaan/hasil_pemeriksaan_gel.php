@@ -14,7 +14,7 @@
                                 <ul class="breadcrumb">
                                     <li class="breadcrumb-item"><a href="<?= base_url() ?>"><i class="feather icon-home"></i></a></li>
                                     <li class="breadcrumb-item"><a href="<?= base_url() ?>">Lab/QC</a></li>
-                                    <li class="breadcrumb-item"><a href="<?= base_url('lab/Hasil_pemeriksaan') ?>">Hasil Pemeriksaan</a></li>
+                                    <li class="breadcrumb-item"><a href="<?= base_url('lab/Hasil_pemeriksaan_lab/Hasil_pemeriksaan_gel') ?>">Hasil Pemeriksaan</a></li>
                                 </ul>
                             </div>
                         </div>
@@ -58,7 +58,7 @@
                                                         <th>Nama Barang</th>
                                                         <th>Status</th>
                                                         <th class="text-center">Details</th>
-                                                        <th class="text-center">Approval</th>
+                                                        <th class="text-center">Approval</th> 
                                                         <th class="text-center">Aksi</th>
                                                         <th class="text-center">Print Hasil</th>
                                                         <!-- <th class="text-center">Print</th> -->

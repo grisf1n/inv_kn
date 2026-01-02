@@ -38,6 +38,7 @@
                         <a href="javascript:" class="nav-link "><span class="pcoded-micon"><i class="feather icon-clipboard"></i></span><span class="pcoded-mtext">Accounting</span></a>
                         <ul class="pcoded-submenu">
                             <li class="nav-item <?= $uri == 'Stock_keeper' ? 'active' : '' ?>"><a href="<?= base_url('accounting/stock_keeper') ?>" class="">Stock Keeper</a></li>
+                            <li class="nav-item <?= $uri == 'PPB' ? 'active' : '' ?>"><a href="<?= base_url('accounting/accounting_ppb') ?>" class="">PPB</a></li>
                         </ul>
                     </li>
                 <?php } ?>
@@ -46,8 +47,10 @@
                         <a href="javascript:" class="nav-link "><span class="pcoded-micon"><i class="feather icon-tag"></i></span><span class="pcoded-mtext">Marketing</span></a>
                         <ul class="pcoded-submenu">
                             <li class="nav-item <?= $uri == 'Customer' ? 'active' : '' ?>"><a href="<?= base_url('Marketing/Customer') ?>" class="">Customer</a></li>
+                            <li class="nav-item <?= $uri == 'Capsule_request' ? 'active' : '' ?>"><a href="<?= base_url('Marketing/Capsule_request/Marketing_cr') ?>" class="">Capsule Request</a></li>
                             <li class="nav-item <?= $uri == 'Tambah_schedule' ? 'active' : '' ?>"><a href="<?= base_url('Marketing/Tambah_schedule') ?>" class="">Tambah Schedule</a></li>
                             <li class="nav-item <?= $uri == 'Print_schedule' ? 'active' : '' ?>"><a href="<?= base_url('Marketing/Print_schedule') ?>" class="">Print Schedule</a></li>
+                            <li class="nav-item <?= $uri == 'PPB' ? 'active' : '' ?>"><a href="<?= base_url('Ppb/PPB') ?>" class="">PPB</a></li>
                         </ul>
                     </li>
                 <?php } ?>
@@ -78,6 +81,9 @@
                             <li class="nav-item <?= $uri == 'alat_kalibrasi' ? 'active' : '' ?>">
                                 <a href="<?= base_url('lab/Alat_kalibrasi') ?>" class="">Alat Kalibrasi</a>
                             </li>
+                            <li class="nav-item <?= $uri == 'PPB' ? 'active' : '' ?>">
+                                <a href="<?= base_url('Ppb/PPB') ?>" class="">PPB</a>
+                            </li>
                         </ul>
                     </li>
                 <?php } ?>
@@ -87,38 +93,75 @@
                             <span class="pcoded-mtext">Purchasing</span>
                         </a>
                         <ul class="pcoded-submenu">
-                            <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
-                                <a href="javascript:" class="nav-link "><span class="pcoded-micon"></span><span class="pcoded-mtext">Bahan Produksi</span></a>
+                            <!-- <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
+                                <a href="javascript:" class="nav-link "><span class="pcoded-mitext">Bahan Produksi</span></a>
                                 <ul class="pcoded-submenu">
                                     <li class="nav-item <?= $uri == 'barang' ? 'active' : '' ?>"><a href="<?= base_url('gudang_bahanbaku/Barang') ?>" class="">Bahan</a></li>
                                     <li class="nav-item <?= $uri == 'supplier' ? 'active' : '' ?>"><a href="<?= base_url('purchasing/supplier') ?>" class="">Supplier</a></li>
                                     <li class="nav-item <?= $uri == 'pembelian' ? 'active' : '' ?>"><a href="<?= base_url('purchasingpembelian') ?>" class="">Pembelian</a></li>
                                 </ul>
-                            </li>
-                            <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
-                                <a href="javascript:" class="nav-link "><span class="pcoded-micon"></span><span class="pcoded-mtext">Sparepart Produksi</span></a>
+                            </li> -->
+                            <!-- <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
+                                <a href="javascript:" class="nav-link "><span class="pcoded-mitext">Sparepart Produksi</span></a>
                                 <ul class="pcoded-submenu">
                                     <li class="nav-item <?= $uri == 'barang' ? 'active' : '' ?>"><a href="<?= base_url('gudang_bahanbaku/Barang') ?>" class="">Sparepart</a></li>
                                     <li class="nav-item <?= $uri == 'supplier' ? 'active' : '' ?>"><a href="<?= base_url('gudang_bahanbaku/supplier') ?>" class="">Supplier</a></li>
                                     <li class="nav-item <?= $uri == 'pembelian' ? 'active' : '' ?>"><a href="<?= base_url('pembelian') ?>" class="">Pembelian</a></li>
                                 </ul>
-                            </li>
-                            <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
-                                <a href="javascript:" class="nav-link "><span class="pcoded-micon"></span><span class="pcoded-mtext">ATK</span></a>
+                            </li> -->
+                            <!-- <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
+                                <a href="javascript:" class="nav-link "><span class="pcoded-mitext">ATK</span></a>
                                 <ul class="pcoded-submenu">
                                     <li class="nav-item <?= $uri == 'barang' ? 'active' : '' ?>"><a href="<?= base_url('Barang') ?>" class="">ATK</a></li>
                                     <li class="nav-item <?= $uri == 'supplier' ? 'active' : '' ?>"><a href="<?= base_url('supplier') ?>" class="">Supplier</a></li>
                                     <li class="nav-item <?= $uri == 'pembelian' ? 'active' : '' ?>"><a href="<?= base_url('pembelian') ?>" class="">Pembelian</a></li>
                                 </ul>
-                            </li>
-                            <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
-                                <a href="javascript:" class="nav-link "><span class="pcoded-micon"></span><span class="pcoded-mtext">Other</span></a>
+                            </li> -->
+                            <!-- <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
+                                <a href="javascript:" class="nav-link "><span class="pcoded-mitext">Other</span></a>
                                 <ul class="pcoded-submenu">
                                     <li class="nav-item <?= $uri == 'barang' ? 'active' : '' ?>"><a href="<?= base_url('Barang') ?>" class="">Other</a></li>
-                                    <li class="nav-item <?= $uri == 'supplier' ? 'active' : '' ?>"><a href="<?= base_url('supplier') ?>" class="">Supplier</a></li>
+                                    <li class="nav-item <?= $uri == 'supplier' ? 'active' : '' ?>"><a href="<?= base_url('Purchasing/prc_ppb/supplier') ?>" class="">Supplier</a></li>
                                     <li class="nav-item <?= $uri == 'pembelian' ? 'active' : '' ?>"><a href="<?= base_url('pembelian') ?>" class="">Pembelian</a></li>
+                                    <li class="nav-item <?= $uri == 'Rekap Import' ? 'active' : '' ?>"><a href="<?= base_url('Purchasing/Other/Rekap_impor') ?>" class="">Rekap Import</a></li>
+                                    <li class="nav-item <?= $uri == 'PO' ? 'active' : '' ?>"><a href="<?= base_url('Purchasing/Other/Po') ?>" class="">PO</a></li>
+                                    <li class="nav-item <?= $uri == 'PO Import' ? 'active' : '' ?>"><a href="<?= base_url('Purchasing/Other/Po_impor') ?>" class="">PO Import</a></li>
+                                    <li class="nav-item <?= $uri == 'PPB' ? 'active' : '' ?>"><a href="<?= base_url('Ppb/PPB') ?>" class="">PPB</a></li>
+                                    <li class="nav-item <?= $uri == 'DPB' ? 'active' : '' ?>"><a href="<?= base_url('Purchasing/Other/Dpb') ?>" class="">DPB</a></li>
+                                    <li class="nav-item <?= $uri == 'Approved Vendor List' ? 'active' : '' ?>"><a href="<?= base_url('Purchasing/Other/Avl') ?>" class="">Approved Vendor List</a></li>
+                                </ul>
+                            </li> -->
+                            <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
+                                <a href="javascript:" class="nav-link "><span class="pcoded-mitext">PPB Master Barang</span></a>
+                                <ul class="pcoded-submenu">
+                                    <li class="nav-item <?= $uri == 'prc_ppb_masterbarang' ? 'active' : '' ?>"><a href="<?= base_url('Purchasing/prc_ppb/Prc_ppb_masterbarang') ?>" class="">Master Barang</a></li>
+                                    <li class="nav-item <?= $uri == 'Supplier' ? 'active' : '' ?>"><a href="<?= base_url('Purchasing/prc_ppb/Po_supplier/Prc_po_supplier') ?>" class="">Supplier</a></li>
+                                   
                                 </ul>
                             </li>
+                            <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
+                                <a href="javascript:" class="nav-link "><span class="pcoded-mitext">PO Import</span></a>
+                                <ul class="pcoded-submenu">
+                                    <li class="nav-item <?= $uri == 'PO Import' ? 'active' : '' ?>"><a href="<?= base_url('Purchasing/Po_import/Prc_po_import') ?>" class="">PO Import</a></li>
+                                    <li class="nav-item <?= $uri == 'Supplier' ? 'active' : '' ?>"><a href="<?= base_url('Purchasing/Po_rekap/Prc_po_rekap') ?>" class="">Rekap Import</a></li>
+                                   
+                                </ul>
+                            </li>
+
+                            <li class="nav-item <?= $uri == 'PO Reg' ? 'active' : '' ?>"><a href="<?= base_url('Purchasing/PO_reg/Prc_po_reg') ?>" class="">PO Reg</a></li>
+                            <li class="nav-item <?= $uri == 'PO Reg' ? 'active' : '' ?>">
+                                <a href="<?= base_url('Purchasing/Purchasing_ppb/Purchasing_ppb') ?>" class="">PPB
+                                
+                                <?php if ($cek_status != 0) { ?>
+                                    <span id="badge-hp" class="badge badge-pill badge-warning"><?= $cek_status ?></span>
+                                <?php } ?>
+                            
+                                </a>
+                            </li>
+                            <li class="nav-item <?= $uri == 'PO Reg' ? 'active' : '' ?>"><a href="<?= base_url('Purchasing/Prc_dpb/Prc_dpb') ?>" class="">DPB</a></li>
+                            
+
+                            
                         </ul>
                     </li>
                 <?php } ?>
@@ -133,8 +176,7 @@
                         </a>
                         <ul class="pcoded-submenu">
                             <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
-                                <a href="javascript:" class="nav-link "><span class="pcoded-micon"></span>
-                                    <span class="pcoded-mtext">Kelola Barang
+                                <a href="javascript:" class="nav-link "><span class="pcoded-mtext">Kelola Barang
                                         <?php if ($cek_permintaan != 0) { ?>
                                             <span id="badge-hp" class="badge badge-pill badge-warning"><?= $cek_permintaan ?></span>
                                         <?php } ?>
@@ -155,13 +197,14 @@
                                 </ul>
                             </li>
                             <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
-                                <a href="javascript:" class="nav-link "><span class="pcoded-micon"></span><span class="pcoded-mtext">Laporan</span></a>
+                                <a href="javascript:" class="nav-link "><span class="pcoded-mtext">Laporan</span></a>
                                 <ul class="pcoded-submenu">
                                     <li class="nav-item <?= $uri == 'Laporan Barang Masuk' ? 'active' : '' ?>"><a href="<?= base_url('gudang_bahanbaku/Laporan_barang_masuk') ?>" class="">Barang Masuk</a></li>
                                     <li class="nav-item <?= $uri == 'Laporan Barang Keluar' ? 'active' : '' ?>"><a href="<?= base_url('gudang_bahanbaku/Laporan_barang_keluar') ?>" class="">Barang Keluar</a></li>
                                     <li class="nav-item  <?= $uri == 'Laporan Kartu Stok' ? 'active' : '' ?>"><a href="<?= base_url('gudang_bahanbaku/Laporan_kartu_stok') ?>" class="">Kartu Stok</a></li>
                                 </ul>
                             </li>
+                            <li class="nav-item  <?= $uri == 'PPB' ? 'active' : '' ?>"><a href="<?= base_url('Ppb/PPB') ?>" class="">PPB</a></li>
                         </ul>
                     </li>
                 <?php } ?>
@@ -170,14 +213,14 @@
                         <a href="javascript:" class="nav-link "><span class="pcoded-micon"><i class="feather icon-codepen"></i></span><span class="pcoded-mtext">Melting</span></a>
                         <ul class="pcoded-submenu">
                             <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
-                                <a href="javascript:" class="nav-link "><span class="pcoded-micon"></span><span class="pcoded-mtext">Kelola Barang</span></a>
+                                <a href="javascript:" class="nav-link "><span class="pcoded-mtext">Kelola Barang</span></a>
                                 <ul class="pcoded-submenu">
                                     <li class="nav-item <?= $uri == 'permintaan_barang_melting' ? 'active' : '' ?>"><a href="<?= base_url('melting/permintaan_barang_melting') ?>" class="">Permintaan Barang Melting</a></li>
                                     <li class="nav-item  <?= $uri == 'barang_masuk_melting' ? 'active' : '' ?>"><a href="<?= base_url('melting/Barang_masuk_melting/mm_bahan_baku') ?>" class="">Barang Masuk Melting</a></li>
                                 </ul>
                             </li>
                             <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
-                                <a href="javascript:" class="nav-link "><span class="pcoded-micon"></span><span class="pcoded-mtext">Proses</span></a>
+                                <a href="javascript:" class="nav-link "><span class="pcoded-mtext">Proses</span></a>
                                 <ul class="pcoded-submenu">
                                     <li class="nav-item <?= $uri == 'Kode_warna' ? 'active' : '' ?>"><a href="<?= base_url('Marketing/Kode_warna') ?>" class="">Input Kode Warna</a></li>
                                     <li class="nav-item <?= $uri == 'penimbangan' ? 'active' : '' ?>"><a href="<?= base_url('lab/penimbangan') ?>" class="">Penimbangan</a></li>
@@ -186,6 +229,7 @@
                                     <li class="nav-item <?= $uri == 'pewarnaan' ? 'active' : '' ?>"><a href="<?= base_url('melting/Pewarnaan') ?>" class="">Pewarnaan</a></li>
                                 </ul>
                             </li>
+                            <li class="nav-item <?= $uri == 'PPB' ? 'active' : '' ?>"><a href="<?= base_url('Ppb/PPB') ?>" class="">PPB</a></li>
                         </ul>
                     </li>
                 <?php } ?>
@@ -194,19 +238,20 @@
                         <a href="javascript:" class="nav-link "><span class="pcoded-micon"><i class="feather icon-droplet"></i></span><span class="pcoded-mtext">Forming</span></a>
                         <ul class="pcoded-submenu">
                             <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
-                                <a href="javascript:" class="nav-link "><span class="pcoded-micon"></span><span class="pcoded-mtext">Master Melting</span></a>
+                                <a href="javascript:" class="nav-link "></span><span class="pcoded-mtext">Master Melting</span></a>
                                 <ul class="pcoded-submenu">
                                     <li class="nav-item <?= $uri == 'barang' ? 'active' : '' ?>"><a href="<?= base_url('gudang_bahanbaku/Barang') ?>" class="">Barang</a></li>
                                 </ul>
                             </li>
                             <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
-                                <a href="javascript:" class="nav-link "><span class="pcoded-micon"></span><span class="pcoded-mtext">Kelola Barang</span></a>
+                                <a href="javascript:" class="nav-link "><span class="pcoded-mtext">Kelola Barang</span></a>
                                 <ul class="pcoded-submenu">
                                     <li class="nav-item <?= $uri == 'permintaan_barang_melting' ? 'active' : '' ?>"><a href="<?= base_url('melting/permintaan_barang_melting') ?>" class="">Permintaan Barang Melting</a></li>
                                     <li class="nav-item  <?= $uri == 'barang_masuk' ? 'active' : '' ?>"><a href="<?= base_url('gudang_bahanbaku/barang_masuk') ?>" class="">Barang Masuk</a></li>
                                     <li class="nav-item  <?= $uri == 'permintaan_barang_melting' ? 'active' : '' ?>"><a href="<?= base_url('melting/permintaan_barang_melting') ?>" class="">Barang Keluar</a></li>
                                 </ul>
                             </li>
+                            <li class="nav-item  <?= $uri == 'PPB' ? 'active' : '' ?>"><a href="<?= base_url('Ppb/PPB') ?>" class="">PPB</a></li>
                         </ul>
                     </li>
                     <?php } ?>
@@ -215,19 +260,20 @@
                         <a href="javascript:" class="nav-link "><span class="pcoded-micon"><i class="feather icon-check-square"></i></span><span class="pcoded-mtext">Sortir</span></a>
                         <ul class="pcoded-submenu">
                             <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
-                                <a href="javascript:" class="nav-link "><span class="pcoded-micon"></span><span class="pcoded-mtext">Master Melting</span></a>
+                                <a href="javascript:" class="nav-link "><span class="pcoded-mtext">Master Melting</span></a>
                                 <ul class="pcoded-submenu">
                                     <li class="nav-item <?= $uri == 'barang' ? 'active' : '' ?>"><a href="<?= base_url('melting/Barang') ?>" class="">Barang</a></li>
                                 </ul>
                             </li>
                             <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
-                                <a href="javascript:" class="nav-link "><span class="pcoded-micon"></span><span class="pcoded-mtext">Kelola Barang</span></a>
+                                <a href="javascript:" class="nav-link "><span class="pcoded-mtext">Kelola Barang</span></a>
                                 <ul class="pcoded-submenu">
                                     <li class="nav-item <?= $uri == 'permintaan_barang_melting' ? 'active' : '' ?>"><a href="<?= base_url('melting/permintaan_barang_melting') ?>" class="">Permintaan Barang Melting</a></li>
                                     <li class="nav-item  <?= $uri == 'barang_masuk' ? 'active' : '' ?>"><a href="<?= base_url('melting/barang_masuk') ?>" class="">Barang Masuk</a></li>
                                     <li class="nav-item  <?= $uri == 'permintaan_barang_melting' ? 'active' : '' ?>"><a href="<?= base_url('melting/permintaan_barang_melting') ?>" class="">Barang Keluar</a></li>
                                 </ul>
                             </li>
+                            <li class="nav-item  <?= $uri == 'PPB' ? 'active' : '' ?>"><a href="<?= base_url('Ppb/PPB') ?>" class="">PPB</a></li>
                         </ul>
                     </li>
                     <?php } ?>
@@ -236,19 +282,20 @@
                         <a href="javascript:" class="nav-link "><span class="pcoded-micon"><i class="feather icon-printer"></i></span><span class="pcoded-mtext">Printing</span></a>
                         <ul class="pcoded-submenu">
                             <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
-                                <a href="javascript:" class="nav-link "><span class="pcoded-micon"></span><span class="pcoded-mtext">Master Melting</span></a>
+                                <a href="javascript:" class="nav-link "><span class="pcoded-mtext">Master Melting</span></a>
                                 <ul class="pcoded-submenu">
                                     <li class="nav-item <?= $uri == 'barang' ? 'active' : '' ?>"><a href="<?= base_url('Barang') ?>" class="">Barang</a></li>
                                 </ul>
                             </li>
                             <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
-                                <a href="javascript:" class="nav-link "><span class="pcoded-micon"></span><span class="pcoded-mtext">Kelola Barang</span></a>
+                                <a href="javascript:" class="nav-link "><span class="pcoded-mtext">Kelola Barang</span></a>
                                 <ul class="pcoded-submenu">
                                     <li class="nav-item <?= $uri == 'permintaan_barang_melting' ? 'active' : '' ?>"><a href="<?= base_url('permintaan_barang_melting') ?>" class="">Permintaan Barang Melting</a></li>
                                     <li class="nav-item  <?= $uri == 'barang_masuk' ? 'active' : '' ?>"><a href="<?= base_url('barang_masuk') ?>" class="">Barang Masuk</a></li>
                                     <li class="nav-item  <?= $uri == 'permintaan_barang_melting' ? 'active' : '' ?>"><a href="<?= base_url('permintaan_barang_melting') ?>" class="">Barang Keluar</a></li>
                                 </ul>
                             </li>
+                            <li class="nav-item  <?= $uri == 'PPB' ? 'active' : '' ?>"><a href="<?= base_url('Ppb/PPB') ?>" class="">PPB</a></li>
                         </ul>
                     </li>
                     <?php } ?>
@@ -257,19 +304,20 @@
                         <a href="javascript:" class="nav-link "><span class="pcoded-micon"><i class="feather icon-package"></i></span><span class="pcoded-mtext">Packing</span></a>
                         <ul class="pcoded-submenu">
                             <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
-                                <a href="javascript:" class="nav-link "><span class="pcoded-micon"></span><span class="pcoded-mtext">Master Packing</span></a>
+                                <a href="javascript:" class="nav-link "><span class="pcoded-mtext">Master Packing</span></a>
                                 <ul class="pcoded-submenu">
                                     <li class="nav-item <?= $uri == 'barang' ? 'active' : '' ?>"><a href="<?= base_url('packing/packing_masuk') ?>" class="">Packing Masuk</a></li>
                                 </ul>
                             </li>
                             <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
-                                <a href="javascript:" class="nav-link "><span class="pcoded-micon"></span><span class="pcoded-mtext">Kelola Barang</span></a>
+                                <a href="javascript:" class="nav-link "><span class="pcoded-mtext">Kelola Barang</span></a>
                                 <ul class="pcoded-submenu">
                                     <li class="nav-item <?= $uri == 'permintaan_barang_melting' ? 'active' : '' ?>"><a href="<?= base_url('permintaan_barang_melting') ?>" class="">Permintaan Barang Melting</a></li>
                                     <li class="nav-item  <?= $uri == 'barang_masuk' ? 'active' : '' ?>"><a href="<?= base_url('barang_masuk') ?>" class="">Barang Masuk</a></li>
                                     <li class="nav-item  <?= $uri == 'permintaan_barang_melting' ? 'active' : '' ?>"><a href="<?= base_url('permintaan_barang_melting') ?>" class="">Barang Keluar</a></li>
                                 </ul>
                             </li>
+                            <li class="nav-item  <?= $uri == 'PPB' ? 'active' : '' ?>"><a href="<?= base_url('Ppb/PPB') ?>" class="">PPB</a></li>
                         </ul>
                     </li>
                     <?php } ?>
@@ -290,6 +338,7 @@
                             </li>
                             <li class="nav-item <?= $uri == 'batch' ? 'active' : '' ?>"><a href="<?= base_url('qa/Batch') ?>" class="">Batch</a></li>
                             <li class="nav-item <?= $uri == 'pelulusan_produk' ? 'active' : '' ?>"><a href="<?= base_url('pelulusan_produk/Pelulusan_produk') ?>" class="">Pelulusan Produk</a></li>
+                            <li class="nav-item <?= $uri == 'PPB' ? 'active' : '' ?>"><a href="<?= base_url('Ppb/PPB') ?>" class="">PPB</a></li>
                         </ul>
                     </li>
                     <?php } ?>
@@ -298,19 +347,20 @@
                         <a href="javascript:" class="nav-link "><span class="pcoded-micon"><i class="feather icon-briefcase"></i></span><span class="pcoded-mtext">Gudang Distribusi</span></a>
                         <ul class="pcoded-submenu">
                             <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
-                                <a href="javascript:" class="nav-link "><span class="pcoded-micon"></span><span class="pcoded-mtext">Master Melting</span></a>
+                                <a href="javascript:" class="nav-link "><span class="pcoded-mtext">Master Melting</span></a>
                                 <ul class="pcoded-submenu">
                                     <li class="nav-item <?= $uri == 'barang' ? 'active' : '' ?>"><a href="<?= base_url('Barang') ?>" class="">Barang</a></li>
                                 </ul>
                             </li>
                             <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
-                                <a href="javascript:" class="nav-link "><span class="pcoded-micon"></span><span class="pcoded-mtext">Kelola Barang</span></a>
+                                <a href="javascript:" class="nav-link "><span class="pcoded-mtext">Kelola Barang</span></a>
                                 <ul class="pcoded-submenu">
                                     <li class="nav-item <?= $uri == 'permintaan_barang_melting' ? 'active' : '' ?>"><a href="<?= base_url('permintaan_barang_melting') ?>" class="">Permintaan Barang Melting</a></li>
                                     <li class="nav-item  <?= $uri == 'barang_masuk' ? 'active' : '' ?>"><a href="<?= base_url('barang_masuk') ?>" class="">Barang Masuk</a></li>
                                     <li class="nav-item  <?= $uri == 'permintaan_barang_melting' ? 'active' : '' ?>"><a href="<?= base_url('permintaan_barang_melting') ?>" class="">Barang Keluar</a></li>
                                 </ul>
                             </li>
+                            <li class="nav-item  <?= $uri == 'PPB' ? 'active' : '' ?>"><a href="<?= base_url('Ppb/PPB') ?>" class="">PPB</a></li>
                         </ul>
                     </li>
                     <?php } ?>
@@ -319,7 +369,7 @@
                         <a href="javascript:" class="nav-link "><span class="pcoded-micon"><i class="feather icon-wind"></i></span><span class="pcoded-mtext">Utility</span></a>
                         <ul class="pcoded-submenu">
                             <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
-                                <a href="javascript:" class="nav-link "><span class="pcoded-micon"></span><span class="pcoded-mtext">History Mesin</span></a>
+                                <a href="javascript:" class="nav-link "><span class="pcoded-mtext">History Mesin</span></a>
                                 <ul class="pcoded-submenu">
                                     <li class="nav-item <?= $uri == 'hm_utility' ? 'active' : '' ?>"><a href="<?= base_url('Utility/Ahu') ?>" class="">AHU</a></li>
                                     <li class="nav-item <?= $uri == 'boiler' ? 'active' : '' ?>"><a href="<?= base_url('Utility/Boiler') ?>" class="">BOILER</a></li>
@@ -335,6 +385,7 @@
                                     <li class="nav-item <?= $uri == 'vacuum' ? 'active' : '' ?>"><a href="<?= base_url('Utility/Vacuum') ?>" class="">VACUUM</a></li>
                                     <li class="nav-item <?= $uri == 'water_treatment' ? 'active' : '' ?>"><a href="<?= base_url('Utility/Water_treatment') ?>" class="">WATER TREATMENT</a></li>
                                 </ul>
+                                <li class="nav-item <?= $uri == 'PPB' ? 'active' : '' ?>"><a href="<?= base_url('Ppb/PPB') ?>" class="">PPB</a></li>
                             </li>
                         </ul>
                     </li>
@@ -342,9 +393,44 @@
                         <a href="javascript:" class="nav-link "><span class="pcoded-micon"><i class="feather icon-users"></i></span><span class="pcoded-mtext">Personalia</span></a>
                         <ul class="pcoded-submenu">
                             <li class="nav-item <?= $uri == 'absensi' ? 'active' : '' ?>"><a href="<?= base_url('Personalia/Absensi') ?>" class="">Absensi</a></li>
+                            <li class="nav-item <?= $uri == 'PPB' ? 'active' : '' ?>"><a href="<?= base_url('Ppb/PPB') ?>" class="">PPB</a></li>
                         </ul>
                     </li>
                 <?php } ?>
+                <?php if ($level === "admin" || $level === "stockkeeper") { ?>
+                    <li data-username="basic components Button Alert Badges breadcrumb Paggination progres Tooltip popovers Carousel Cards Collapse tabs pills Modal Grid System Typoghrapy Extra Shdaows Embeds" class="nav-item pcoded-hasmenu">
+                        <a href="javascript:" class="nav-link"><span class="pcoded-micon"><i class="feather icon-package"></i></span><span class="pcoded-mnext">Stock Keeper</span></a>
+                        <ul class="pcoded-submenu">
+                        <li class="nav-item <?= $uri == 'forming' ? 'active' : '' ?>"><a href="<?= base_url('Stock_keeper/Sk_dpb') ?>" class="nav-link">DPB</a></li>
+                        <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
+                                <a href="javascript:" class="nav-link "><span class="pcoded-mtext">Kelola Barang</span></a>
+                                <ul class="pcoded-submenu">
+                                    <!-- <li class="nav-item <?= $uri == 'melting' ? 'active' : '' ?>"><a href="<?= base_url('Stock_keeper/Sk_master_barang') ?>" class="nav-link">Master Barang</a></li>
+                                    <li class="nav-item <?= $uri == 'forming' ? 'active' : '' ?>"><a href="<?= base_url('Stock_keeper/Sk_barang_stock') ?>" class="nav-link">Barang Stock</a></li>
+                                    <li class="nav-item <?= $uri == 'sortir' ? 'active' : '' ?>"><a href="<?= base_url('Stock_keeper/Sk_barang_masuk') ?>" class="nav-link">Barang Masuk</a></li>
+                                    <li class="nav-item <?= $uri == 'sortir' ? 'active' : '' ?>"><a href="<?= base_url('Stock_keeper/Sk_barang_keluar') ?>" class="nav-link">Barang Keluar</a></li> -->
+                                </ul>
+                            </li>
+                        </ul>
+                        <ul class="pcoded-submenu">
+    <li data-username="basic components Button Alert Badges breadcrumb Paggination progress Tooltip popovers Carousel Cards Collapse Tabs pills Modal Grid System Typography Extra Shadows Embeds" class="nav-item pcoded-hasmenu">
+        <a href="javascript:" class="nav-link "><span class="pcoded-mtext">Laporan</span></a>
+        <ul class="pcoded-submenu">
+            <li class="nav-item <?= $uri == 'Laporan_barang_masuk' ? 'active' : '' ?>">
+                <a href="<?= base_url('Stock_keeper/Sk_laporan_barang_masuk') ?>" class="nav-link">Laporan Barang Masuk</a>
+            </li>
+            <li class="nav-item <?= $uri == 'Laporan_barang_keluar' ? 'active' : '' ?>">
+                <a href="<?= base_url('Stock_keeper/Laporan_barang_keluar') ?>" class="nav-link">Laporan Barang Keluar</a>
+            </li>
+        </ul>
+    </li>
+</ul>
+                        <?php
+    $uri = $this->uri->segment(2); // Ambil segmen kedua dari URL
+?>
+
+                    </li>
+                    <?php } ?>
 
                 <?php if ($level === "admin") { ?>
                     <li class="nav-item pcoded-menu-caption">

@@ -146,7 +146,7 @@ class Permintaan_barang_melting extends CI_Controller
     {
         $data['no_transfer_slip'] = str_replace('--', '/', $no_transfer_slip);
         $respon = $this->M_permintaan_barang_melting->delete($data);
-
+ 
         if ($respon) {
             header('location:' . base_url('melting/permintaan_barang_melting') . '?alert=success&msg=Selamat anda berhasil menghapus Permintaan Barang Melting');
         } else {

@@ -371,8 +371,6 @@
                 alert("dari tanggal belum diisi")
             } else if (filter_tgl != '' && filter_tgl2 == '') {
                 window.location = "<?= base_url() ?>gudang_bahanbaku/Laporan_barang_keluar?alert=warning&msg=sampai tanggal belum diisi";
-            } else if (filter_tgl == '' && filter_tgl2 == '') {
-                window.location = "<?= base_url() ?>gudang_bahanbaku/Laporan_barang_keluar?alert=warning&msg=form periode harus diisi";
             } else {
                 const query = new URLSearchParams({
                     name: filter_nama,

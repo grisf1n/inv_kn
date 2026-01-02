@@ -364,9 +364,7 @@
         alert("dari tanggal belum diisi")
       } else if (filter_tgl != '' && filter_tgl2 == '') {
         window.location = "<?= base_url() ?>gudang_bahanbaku/Laporan_barang_masuk?alert=warning&msg=sampai tanggal belum diisi";
-      } else if (filter_tgl == '' && filter_tgl2 == '') {
-        window.location = "<?= base_url() ?>gudang_bahanbaku/Laporan_barang_masuk?alert=warning&msg=form periode harus diisi";
-      } else {
+      }  else {
         const query = new URLSearchParams({
           name: filter_nama,
           date_from: filter_tgl,
@@ -390,9 +388,6 @@
         alert("dari tanggal belum diisi")
       } else if (filter_tgl != '' && filter_tgl2 == '') {
         window.location = "<?= base_url() ?>gudang_bahanbaku/Laporan_barang_masuk?alert=warning&msg=sampai tanggal belum diisi";
-      } else if (filter_tgl == '' && filter_tgl2 == '') {
-        var url = "<?= base_url() ?>gudang_bahanbaku/Laporan_barang_masuk/pdf_laporan_barang_masuk";
-        window.open(url, 'pdf_laporan_barang_masuk', 'location=yes,height=700,width=1300,scrollbars=yes,status=yes');
       } else {
         const query = new URLSearchParams({
           name: filter_nama,

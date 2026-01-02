@@ -14,11 +14,11 @@ class M_permintaan_barang_melting extends CI_Model
     public function get($id = null)
     {
         $sql = "
-            SELECT a.*,b.nama_operator,b.status,c.nama_barang,d.nama_supplier,e.mfg,e.exp FROM tb_permintaan_barang a
+            SELECT a.*,b.nama_operator,b.status,c.nama_barang,d.nama_supplier,e.mfg,e.exp FROM tb_gbb_permintaan_barang a
             LEFT JOIN tb_transfer_slip b ON a.no_transfer_slip = b.no_transfer_slip
-            LEFT JOIN tb_barang c ON a.id_barang = c.id_barang
-            LEFT JOIN tb_supplier d ON a.id_supplier = d.id_supplier
-            LEFT JOIN tb_barang_masuk e ON a.id_barang_masuk = e.id_barang_masuk
+            LEFT JOIN tb_prc_barang c ON a.id_barang = c.id_barang
+            LEFT JOIN tb_prc_supplier d ON a.id_supplier = d.id_supplier
+            LEFT JOIN tb_gbb_barang_masuk e ON a.id_barang_masuk = e.id_barang_masuk
             WHERE a.is_deleted = 0 ORDER BY a.tgl ASC";
         return $this->db->query($sql);
     }
@@ -33,10 +33,10 @@ class M_permintaan_barang_melting extends CI_Model
     public function data_permintaan_barang($no_transfer_slip)
     {
         $sql = "
-            SELECT a.*,c.nama_barang,c.satuan,d.nama_supplier,b.mfg,b.exp FROM tb_permintaan_barang a
-            LEFT JOIN tb_barang_masuk b ON a.id_barang_masuk = b.id_barang_masuk
-            LEFT JOIN tb_barang c ON a.id_barang = c.id_barang
-            LEFT JOIN tb_supplier d ON a.id_supplier = d.id_supplier
+            SELECT a.*,c.nama_barang,c.satuan,d.nama_supplier,b.mfg,b.exp FROM tb_gbb_permintaan_barang a
+            LEFT JOIN tb_gbb_barang_masuk b ON a.id_barang_masuk = b.id_barang_masuk
+            LEFT JOIN tb_prc_barang c ON a.id_barang = c.id_barang
+            LEFT JOIN tb_prc_supplier d ON a.id_supplier = d.id_supplier
             LEFT JOIN tb_transfer_slip e ON a.no_transfer_slip = e.no_transfer_slip
             WHERE a.no_transfer_slip = '$no_transfer_slip' AND a.is_deleted = 0 AND e.is_deleted = 0 ORDER BY a.no_batch ASC";
         return $this->db->query($sql);
@@ -71,7 +71,7 @@ class M_permintaan_barang_melting extends CI_Model
     {
         $id_user = $this->id_user();
         $sql = "
-            UPDATE `tb_barang_masuk` 
+            UPDATE `tb_gbb_barang_masuk` 
             SET `no_batch`='$data[no_batch]',`tgl`='$data[tgl]',`id_barang`='$data[id_barang]',`id_supplier`='$data[id_supplier]',`status`='$data[status]',`qty`='$data[qty]',`updated_at`=NOW(),`updated_by`='$id_user' 
             WHERE `id_barang_masuk`='$data[id_barang_masuk]'
         ";
@@ -98,7 +98,7 @@ class M_permintaan_barang_melting extends CI_Model
             WHERE `no_transfer_slip`='$data[no_transfer_slip]'
         ";
         $sql = "
-           DELETE FROM `tb_permintaan_barang`
+           DELETE FROM `tb_gbb_permintaan_barang`
             WHERE `no_transfer_slip`='$data[no_transfer_slip]'
         ";
         $this->db->query($sql);
@@ -108,13 +108,13 @@ class M_permintaan_barang_melting extends CI_Model
     public function jml_permintaan_barang($data)
     {
         $sql = "
-            SELECT sum(qty) tot_permintaan_barang FROM `tb_melting_masuk` WHERE no_batch='$data[no_batch]' AND is_deleted = 0";
+            SELECT sum(qty) tot_permintaan_barang FROM `tb_mlt_melting_masuk` WHERE no_batch='$data[no_batch]' AND is_deleted = 0";
         return $this->db->query($sql);
     }
     public function jml_permintaan_barang2($data)
     {
         $sql = "
-            SELECT sum(a.qty) tot_permintaan_barang FROM `tb_permintaan_barang` a 
+            SELECT sum(a.qty) tot_permintaan_barang FROM `tb_gbb_permintaan_barang` a 
             LEFT JOIN tb_barang_masuk b ON a.no_batch = b.no_batch 
             WHERE b.id_barang ='$data[id_barang]' AND a.is_deleted = 0";
         return $this->db->query($sql);

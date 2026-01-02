@@ -15,9 +15,9 @@ class M_karantina extends CI_Model
     {
         // $kode_user = $this->kode_user();
         $sql = "
-            SELECT a.*,b.nama_supplier,c.kode_barang,c.nama_barang,c.satuan,c.qty_pack FROM tb_pemeriksaan_bahan a
-            LEFT JOIN tb_supplier b ON a.id_supplier = b.id_supplier
-            LEFT JOIN tb_barang c ON a.id_barang = c.id_barang
+            SELECT a.*,b.nama_supplier,c.kode_barang,c.nama_barang,c.satuan,c.qty_pack FROM tb_lab_pemeriksaan_bahan a
+            LEFT JOIN tb_prc_supplier b ON a.id_supplier = b.id_supplier
+            LEFT JOIN tb_prc_barang c ON a.id_barang = c.id_barang
             WHERE a.is_deleted = 0 ORDER BY a.tgl ASC";
         return $this->db->query($sql);
     }
@@ -26,7 +26,7 @@ class M_karantina extends CI_Model
     {
         $id_user = $this->id_user();
         $sql = "
-        INSERT INTO `tb_pemeriksaan_bahan`(`no_batch`,`no_surat_jalan`, `tgl`, `id_barang`, `id_supplier`, `nama_operator`, `dok_pendukung`, `jenis_kemasan`, `jml_kemasan`, `tutup`, `wadah`, `label`, `qty`,`exp`, `mfg`,`status`,`created_at`, `created_by`, `updated_at`, `updated_by`, `is_deleted`) 
+        INSERT INTO `tb_lab_pemeriksaan_bahan`(`no_batch`,`no_surat_jalan`, `tgl`, `id_barang`, `id_supplier`, `nama_operator`, `dok_pendukung`, `jenis_kemasan`, `jml_kemasan`, `tutup`, `wadah`, `label`, `qty`,`exp`, `mfg`,`status`,`created_at`, `created_by`, `updated_at`, `updated_by`, `is_deleted`) 
         VALUES ('$data[no_batch]','$data[no_surat_jalan]','$data[tgl]','$data[id_barang]','$data[id_supplier]','$data[nama_operator]','$data[dok_pendukung]','$data[jenis_kemasan]','$data[jml_kemasan]','$data[tutup]','$data[wadah]','$data[label]','$data[qty]','$data[exp]','$data[mfg]','New',NOW(),'$id_user','0000-00-00 00:00:00','','0')
         ";
         return $this->db->query($sql);
@@ -35,7 +35,7 @@ class M_karantina extends CI_Model
     {
         $id_user = $this->id_user();
         $sql = "
-            UPDATE `tb_pemeriksaan_bahan` 
+            UPDATE `tb_lab_pemeriksaan_bahan` 
             SET `no_batch`='$data[no_batch]',
             `no_surat_jalan`='$data[no_surat_jalan]',
             `tgl`='$data[tgl]',
@@ -68,7 +68,7 @@ class M_karantina extends CI_Model
         // ";
 
         $sql = "
-        DELETE FROM `tb_pemeriksaan_bahan`
+        DELETE FROM `tb_lab_pemeriksaan_bahan`
          WHERE `id_pb`='$data[id_pb]'
         ";
         return $this->db->query($sql);
@@ -79,14 +79,14 @@ class M_karantina extends CI_Model
     {
         // $kode_user = $this->kode_user();
         $sql = "
-            SELECT sum(qty) tot_barang_masuk FROM `tb_barang_masuk`
+            SELECT sum(qty) tot_barang_masuk FROM `tb_gbb_barang_masuk`
             WHERE id_barang = '$data[id_barang]' AND  is_deleted = 0";
         return $this->db->query($sql);
     }
     public function cek_surat_jalan($no_surat_jalan)
     {
         $sql = "  p
-            SELECT COUNT(a.no_surat_jalan) count_sj FROM tb_barang_masuk a
+            SELECT COUNT(a.no_surat_jalan) count_sj FROM tb_gbb_barang_masuk a
             WHERE a.no_surat_jalan = '$no_surat_jalan' AND a.is_deleted = 0";
         return $this->db->query($sql);
     }
@@ -94,9 +94,9 @@ class M_karantina extends CI_Model
     public function ambil_label($no_surat_jalan)
     {
         $sql = "
-            SELECT a.*,b.nama_supplier,c.kode_barang,c.nama_barang,c.satuan FROM tb_pemeriksaan_bahan a
-            LEFT JOIN tb_supplier b ON a.id_supplier = b.id_supplier
-            LEFT JOIN tb_barang c ON a.id_barang = c.id_barang
+            SELECT a.*,b.nama_supplier,c.kode_barang,c.nama_barang,c.satuan FROM tb_lab_pemeriksaan_bahan a
+            LEFT JOIN tb_prc_supplier b ON a.id_supplier = b.id_supplier
+            LEFT JOIN tb_prc_barang c ON a.id_barang = c.id_barang
             WHERE a.is_deleted = 0 AND a.no_surat_jalan = '$no_surat_jalan' ORDER BY a.tgl ASC";
         return $this->db->query($sql);
     }
